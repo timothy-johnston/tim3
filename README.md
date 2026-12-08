@@ -93,7 +93,7 @@ Quit tim3, then delete `/Applications/tim3.app`. To remove its settings too, del
 
 ## What tim3 touches
 
-- **Reads** Claude Code's session files in `$CLAUDE_CONFIG_DIR`, or `~/.claude` by default. Never writes to them.
+- **Reads** Claude Code's session files in `~/.claude`, or in the folder you choose with **File > Choose Claude Code Folder…**. Never writes to them.
 - **Writes** only its own settings (names, pins, archive, open terminals) to `~/Library/Application Support/tim3/tim3.json`.
 - **Runs git read-only** in a session's folder for the Session Files pane (`git --no-optional-locks status`), so it never changes your repositories.
 - **Connects** only to GitHub, every two hours, to check for updates. The check sends nothing about your sessions. There is no analytics or tracking.
@@ -101,11 +101,6 @@ Quit tim3, then delete `/Applications/tim3.app`. To remove its settings too, del
 ## Roadmap
 
 No dates. tim3 moves in small, quick releases, and every item keeps the rule above: nothing is added to your Claude sessions.
-
-**Next**
-
-- **Stop Session.** Clearer words for stopping a session and picking it up again, with Resume in the right-click menu.
-- **Claude Code folder anywhere.** Point tim3 at your Claude Code folder if it isn't `~/.claude`.
 
 **Planned**
 

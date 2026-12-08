@@ -35,7 +35,7 @@ final class AppModel {
     @ObservationIgnored private var sessionList: [SessionSummary] = []
     @ObservationIgnored private let store: SettingsStore
     @ObservationIgnored private let saveQueue = DispatchQueue(label: "dev.tim3.settings")
-    @ObservationIgnored private let index: SessionIndex
+    @ObservationIgnored private var index: SessionIndex
     @ObservationIgnored private let replies = ReplyTracker()
     @ObservationIgnored private var replySessions = Set<String>()
     @ObservationIgnored private var runtime: GhosttyRuntime?
@@ -53,8 +53,17 @@ final class AppModel {
         self.paths = paths
         opener = Opener(testLog: paths.testOpenLog)
         store = SettingsStore(supportDirectory: paths.supportDirectory)
-        settings = store.load()
-        index = SessionIndex(claudeConfigDirectory: paths.claudeConfigDirectory)
+        let settings = store.load()
+        self.settings = settings
+        index = SessionIndex(claudeConfigDirectory: Self.claudeConfigDirectory(settings: settings, paths: paths))
+    }
+
+    var claudeConfigDirectory: URL {
+        Self.claudeConfigDirectory(settings: settings, paths: paths)
+    }
+
+    private static func claudeConfigDirectory(settings: Tim3Settings, paths: AppPaths) -> URL {
+        settings.claudeFolder.map { URL(fileURLWithPath: $0, isDirectory: true) } ?? paths.claudeConfigDirectory
     }
 
     func start() {
@@ -88,12 +97,7 @@ final class AppModel {
             },
         ]
 
-        let watcher = DirectoryWatcher(root: paths.claudeConfigDirectory, subdirectories: ["projects", "sessions"]) {
-            [weak self] change in
-            Task { @MainActor in self?.claudeFilesDidChange(change) }
-        }
-        watcher.start()
-        self.watcher = watcher
+        watchClaudeFolder()
 
         clock = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.now = Date() }
@@ -283,6 +287,42 @@ final class AppModel {
         }
     }
 
+    func chooseClaudeFolder() {
+        chooseFolder(
+            prompt: "Choose",
+            message: "Choose the folder where Claude Code keeps its sessions. It holds a projects folder.",
+            start: claudeConfigDirectory.deletingLastPathComponent().path,
+            showsHiddenFiles: true
+        ) { [weak self] folder in
+            self?.setClaudeFolder(folder)
+        }
+    }
+
+    func useDefaultClaudeFolder() {
+        setClaudeFolder(nil)
+    }
+
+    private func setClaudeFolder(_ folder: String?) {
+        let chosen = folder == paths.claudeConfigDirectory.path ? nil : folder
+        guard settings.claudeFolder != chosen else { return }
+        settings.claudeFolder = chosen
+        save()
+        index = SessionIndex(claudeConfigDirectory: claudeConfigDirectory)
+        watchClaudeFolder()
+        pendingRescan = true
+        refreshSessions()
+    }
+
+    private func watchClaudeFolder() {
+        watcher?.stop()
+        let watcher = DirectoryWatcher(root: claudeConfigDirectory, subdirectories: ["projects", "sessions"]) {
+            [weak self] change in
+            Task { @MainActor in self?.claudeFilesDidChange(change) }
+        }
+        watcher.start()
+        self.watcher = watcher
+    }
+
     func clearDefaultFolder() {
         setDefaultFolder(nil)
     }
@@ -293,15 +333,22 @@ final class AppModel {
         save()
     }
 
-    private func chooseFolder(prompt: String, message: String, completion: @escaping (String) -> Void) {
+    private func chooseFolder(
+        prompt: String,
+        message: String,
+        start: String? = nil,
+        showsHiddenFiles: Bool = false,
+        completion: @escaping (String) -> Void
+    ) {
         let panel = NSOpenPanel()
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
+        panel.showsHiddenFiles = showsHiddenFiles
         panel.prompt = prompt
         panel.message = message
-        if let start = settings.defaultFolder ?? settings.lastFolder {
+        if let start = start ?? settings.defaultFolder ?? settings.lastFolder {
             panel.directoryURL = URL(fileURLWithPath: start, isDirectory: true)
         }
         let handler: (NSApplication.ModalResponse) -> Void = { response in
@@ -716,7 +763,7 @@ final class AppModel {
             terminal.view.foregroundProcessID.map { (terminal.id, $0) }
         }
         guard !candidates.isEmpty else { return }
-        let directory = paths.claudeConfigDirectory
+        let directory = claudeConfigDirectory
         Task {
             let found = await Task.detached {
                 candidates.compactMap { id, pid in

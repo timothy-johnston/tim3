@@ -226,3 +226,11 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - The question explains the result and the way back: "Claude Code quits and its terminal closes. The session stays in the list, and Resume picks it up again." It shows only while a process other than the shell runs, as before. Its **Don't ask again** checkbox (the standard `NSAlert` suppression button) sets `asksBeforeStopping` to false in `tim3.json`; it takes effect only when the user confirms.
 - No toast: after a stop, the canvas already shows "Not running" with the Resume button.
 - No separate "End Claude Code session" action that keeps the shell. Typing `/exit` already does that. For tim3 to do it, it would have to type into Claude Code's prompt or signal its process, which could wipe out a half-typed prompt. Help names `/exit` instead.
+
+## D32. Choose the Claude Code folder (after 0.1.0)
+
+- tim3 reads `CLAUDE_CONFIG_DIR` from its own environment, else `~/.claude`. An app opened from Finder or the Dock does not get variables set in `.zshrc`, so a user who sets `CLAUDE_CONFIG_DIR` there saw an empty or wrong sidebar, while `claude` in tim3's login shells used their folder.
+- File > Choose Claude Code Folder… picks the folder tim3 reads. It is saved as `claudeFolder` in `tim3.json` and wins over `CLAUDE_CONFIG_DIR` and `~/.claude`. Use Default Claude Code Folder removes it. Choosing the default folder saves nothing. The session index and the folder watcher restart on the new folder; running terminals keep running.
+- No question at first launch: most users keep `~/.claude`. When the folder has no sessions, the empty sidebar names the folder in use and offers the same chooser.
+- The choice changes only where tim3 reads. tim3 never sets `CLAUDE_CONFIG_DIR` for `claude` (BRIEF.md guardrail), so the user's shell config decides where `claude` saves.
+- Not detected from the login shell: running the user's interactive shell in the background to read the variable is slow and can print or prompt.

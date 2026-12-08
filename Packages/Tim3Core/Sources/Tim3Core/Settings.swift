@@ -57,6 +57,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
     public var collapsedFolders: Set<String>
     public var lastFolder: String?
     public var defaultFolder: String?
+    public var claudeFolder: String?
     public var openTerminals: [OpenTerminal]
     public var pinnedSessions: Set<String>
     public var archivedSessions: Set<String>
@@ -72,6 +73,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         collapsedFolders: Set<String> = [],
         lastFolder: String? = nil,
         defaultFolder: String? = nil,
+        claudeFolder: String? = nil,
         openTerminals: [OpenTerminal] = [],
         pinnedSessions: Set<String> = [],
         archivedSessions: Set<String> = [],
@@ -86,6 +88,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         self.collapsedFolders = collapsedFolders
         self.lastFolder = lastFolder
         self.defaultFolder = defaultFolder
+        self.claudeFolder = claudeFolder
         self.openTerminals = openTerminals
         self.pinnedSessions = pinnedSessions
         self.archivedSessions = archivedSessions
@@ -103,6 +106,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         collapsedFolders = (try? container.decode(Set<String>.self, forKey: .collapsedFolders)) ?? []
         lastFolder = try? container.decode(String.self, forKey: .lastFolder)
         defaultFolder = try? container.decode(String.self, forKey: .defaultFolder)
+        claudeFolder = try? container.decode(String.self, forKey: .claudeFolder)
         openTerminals = (try? container.decode([OpenTerminal].self, forKey: .openTerminals)) ?? []
         pinnedSessions = (try? container.decode(Set<String>.self, forKey: .pinnedSessions)) ?? []
         archivedSessions = (try? container.decode(Set<String>.self, forKey: .archivedSessions)) ?? []
@@ -120,6 +124,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         try container.encode(collapsedFolders.sorted(), forKey: .collapsedFolders)
         try container.encodeIfPresent(lastFolder, forKey: .lastFolder)
         try container.encodeIfPresent(defaultFolder, forKey: .defaultFolder)
+        try container.encodeIfPresent(claudeFolder, forKey: .claudeFolder)
         try container.encode(openTerminals, forKey: .openTerminals)
         try container.encode(pinnedSessions.sorted(), forKey: .pinnedSessions)
         try container.encode(archivedSessions.sorted(), forKey: .archivedSessions)
@@ -136,6 +141,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         case collapsedFolders
         case lastFolder
         case defaultFolder
+        case claudeFolder
         case openTerminals
         case pinnedSessions
         case archivedSessions

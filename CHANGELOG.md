@@ -8,6 +8,7 @@ Each release of tim3, newest first. Versions follow semantic versioning. While t
 - A session that isn't running has **Resume** in its right-click menu.
 - Stop Session explains what happens: Claude Code quits, its terminal closes, the session stays in the list, and Resume picks it up again. **Don't ask again** turns the question off.
 - Help explains how to quit Claude Code but keep the shell: type `/exit`.
+- If your Claude Code folder isn't `~/.claude`, choose it with **File > Choose Claude Code Folder…**, or from the empty sidebar.
 
 ## 0.1.0
 

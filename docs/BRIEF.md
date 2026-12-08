@@ -36,7 +36,7 @@ This is tim3's North Star. Any feature that breaks it is rejected.
 ## Data
 
 - No database. tim3 reads Claude Code's session files fresh at launch and watches them for changes.
-- tim3 honors `CLAUDE_CONFIG_DIR` (default `~/.claude`).
+- tim3 reads `~/.claude`, or `CLAUDE_CONFIG_DIR` when tim3 is started with it, or a folder the user chooses (DECISIONS.md D32). The choice changes only where tim3 reads: tim3 never sets `CLAUDE_CONFIG_DIR` for `claude`.
 - tim3's own data, such as settings and session renames, goes in one small file in `~/Library/Application Support/tim3`.
 
 ## Core behavior

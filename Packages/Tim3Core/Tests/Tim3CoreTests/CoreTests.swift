@@ -80,6 +80,7 @@ import Testing
             collapsedFolders: ["/x", "/y"],
             lastFolder: "/z",
             defaultFolder: "/d",
+            claudeFolder: "/c",
             openTerminals: [
                 OpenTerminal(folder: "/x", sessionID: "a", isSelected: false),
                 OpenTerminal(folder: "/y", sessionID: nil, isSelected: true),

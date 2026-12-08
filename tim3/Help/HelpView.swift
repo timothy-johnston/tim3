@@ -71,6 +71,7 @@ enum HelpContent {
             "tim3 only reads Claude Code's files. It never writes to them, and it adds nothing to your Claude sessions.",
             "Your names, pins, archive, and settings are in `~/Library/Application Support/tim3/tim3.json`.",
             "tim3 runs git read-only, so it never changes your repositories.",
+            "tim3 reads sessions from `~/.claude`. If Claude Code keeps them in another folder, choose it with **File > Choose Claude Code Folder…**. **Use Default Claude Code Folder** goes back. This changes only where tim3 reads, not where `claude` saves.",
         ]),
         HelpTopic(title: "Updates", items: [
             "tim3 checks for a new version every two hours. When one is out, it shows what's new and asks before it updates.",

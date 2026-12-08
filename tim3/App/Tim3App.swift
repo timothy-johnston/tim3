@@ -132,6 +132,10 @@ struct AppCommands: Commands {
             Button("Set Default Folder…") { model.chooseDefaultFolder() }
             Button("Clear Default Folder") { model.clearDefaultFolder() }
                 .disabled(model.defaultFolder == nil)
+            Divider()
+            Button("Choose Claude Code Folder…") { model.chooseClaudeFolder() }
+            Button("Use Default Claude Code Folder") { model.useDefaultClaudeFolder() }
+                .disabled(model.settings.claudeFolder == nil)
         }
         CommandGroup(replacing: .saveItem) {
             Button("Stop Session") { model.stopSelectedSession() }

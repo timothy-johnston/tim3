@@ -43,9 +43,18 @@ struct SidebarView: View {
         }
         .overlay {
             if model.hasLoadedSessions && content.groups.isEmpty && content.pinned.isEmpty {
-                Text("No sessions yet")
-                    .font(.system(size: 13))
-                    .foregroundStyle(Palette.textSecondary)
+                VStack(spacing: 8) {
+                    Text("No sessions yet")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Palette.textSecondary)
+                    Text("tim3 reads sessions from \(ProjectPath.abbreviate(model.claudeConfigDirectory.path)).")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Palette.textTertiary)
+                        .multilineTextAlignment(.center)
+                    Button("Choose Claude Code Folder…") { model.chooseClaudeFolder() }
+                        .controlSize(.small)
+                }
+                .padding(.horizontal, 16)
             }
         }
         .background(Palette.sidebar)

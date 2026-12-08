@@ -1,39 +1,117 @@
 # tim3
 
-A native macOS app that lists your Claude Code sessions beside a real terminal.
+**Your Claude Code sessions in a sidebar, beside a real terminal.** A native macOS app.
 
-tim3 adds nothing to your Claude sessions: no flags, hooks, MCP servers, or instructions. It types `claude` into a normal shell, exactly as you would, and only reads Claude Code's files.
+[![Latest release](https://img.shields.io/github/v/release/timothy-johnston/tim3?include_prereleases&label=release)](https://github.com/timothy-johnston/tim3/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![macOS 26+ on Apple Silicon](https://img.shields.io/badge/macOS-26%2B%20%C2%B7%20Apple%20Silicon-lightgrey)
 
-## Requirements
+tim3 gives Claude Code the layout of a chat app, a session list on the left and a big canvas on the right, but the canvas is a real terminal running the real `claude`. Nothing sits between you and Claude Code.
 
-- A Mac with Apple Silicon and macOS 26 or later.
-- Claude Code.
+## Why tim3
+
+Chat apps that wrap Claude Code change what the agent sees: they run it through an SDK and add their own instructions and tools. tim3 has one rule that every feature must keep:
+
+**tim3 adds nothing to your Claude sessions.**
+
+- No flags, environment variables, hooks, MCP servers, skills, or instructions.
+- tim3 opens your login shell in the session's folder and types `claude` or `claude --resume <id>`, exactly as you would. When Claude Code exits, you are in a normal shell.
+- tim3 only reads Claude Code's files. It never writes to them.
+
+So Claude gets the same context in tim3 as in any terminal. [docs/BRIEF.md](docs/BRIEF.md) explains the rule and the integrations it rules out.
+
+## Features
+
+- **Sessions sidebar.** Every Claude Code session, grouped by project folder, newest message first.
+- **Real terminals.** Ghostty's terminal engine, with Metal rendering. Your Ghostty config applies.
+- **Background sessions.** Terminals keep running while you look at another session. ⌘1 to ⌘9 jump between them.
+- **Recaps.** Click a session that isn't running to see Claude Code's recap, your last prompt, and Claude's last reply. Resume picks it up again.
+- **New reply dot.** Shows which sessions have a reply you haven't read.
+- **Organize.** Rename, pin, and archive sessions. Select many with ⌘-click and ⇧-click and act on all of them at once.
+- **Go to Session (⌘P).** Find any session by title or folder.
+- **Session Files pane.** The files Claude changed and read in a session, plus the folder's other uncommitted changes. ⌘-click a file path in the terminal to open it.
+- **Themes.** Light and dark, curated terminal themes, or your own Ghostty colors.
+- **Picks up where you left off.** Terminals reopen when tim3 relaunches.
+- **Updates.** tim3 checks for a new version once a day and shows what's new before it updates.
 
 ## Install
 
-1. Download `tim3-X.Y.Z.zip` from the [latest release](https://github.com/timothy-johnston/tim3/releases/latest).
-2. Unzip it and move tim3 to Applications.
-3. Open tim3. The first time, macOS blocks it, because tim3 is not signed with an Apple Developer ID. Open System Settings > Privacy & Security, click Open Anyway next to the message about tim3, and confirm.
+### Requirements
 
-tim3 checks for updates once a day and asks before it updates. tim3 > Check for Updates… checks now.
+- A Mac with Apple Silicon and macOS 26 or later.
+- [Claude Code](https://code.claude.com/docs/en/overview), with `claude` on your login shell's `PATH`.
+
+### Steps
+
+1. Download `tim3-X.Y.Z.zip` from the [latest release](https://github.com/timothy-johnston/tim3/releases/latest).
+2. Open the zip if your browser did not, and drag **tim3** into your **Applications** folder.
+3. Open tim3. macOS stops it the first time and says it can't check the app. Click **Done**.
+4. Open **System Settings > Privacy & Security**. Scroll to **Security**, and click **Open Anyway** next to the message about tim3. Confirm with your password or Touch ID. The button stays for about an hour after you try to open the app.
+
+You do this once. After that, tim3 opens normally, and updates install from inside the app.
+
+**Why the extra step?** tim3 is not signed with an Apple Developer ID, so macOS can't check who made it. The source is all here, and you can [build it yourself](#build-from-source) instead.
+
+If you prefer Terminal to step 4, this removes the download mark that makes macOS ask:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/tim3.app
+```
+
+### Updates
+
+tim3 checks GitHub for a new version once a day. When one is out, it shows the release notes and asks before it updates. **tim3 > Check for Updates…** checks now.
+
+### Uninstall
+
+Quit tim3, then delete `/Applications/tim3.app`. To remove its settings too, delete `~/Library/Application Support/tim3`. Your Claude Code sessions are not affected.
+
+## What tim3 touches
+
+- **Reads** Claude Code's session files in `$CLAUDE_CONFIG_DIR`, or `~/.claude` by default. Never writes to them.
+- **Writes** only its own settings (names, pins, archive, open terminals) to `~/Library/Application Support/tim3/tim3.json`.
+- **Runs git read-only** in a session's folder for the Session Files pane (`git --no-optional-locks status`), so it never changes your repositories.
+- **Connects** only to GitHub, once a day, to check for updates. The check sends nothing about your sessions. There is no analytics or tracking.
+
+## Roadmap
+
+No dates. tim3 moves in small, quick releases, and every item keeps the rule above: nothing is added to your Claude sessions.
+
+**Next**
+
+- **Stop Session.** Clearer words for stopping a session and picking it up again, with Resume in the right-click menu.
+
+**Planned**
+
+- **Editor**, in steps:
+  1. View a file from the Session Files pane or a ⌘-click in the terminal.
+  2. A diff view of what Claude changed, against git.
+  3. Light editing and saving, and a follow mode that opens each file as Claude edits it.
+- **Git info.** Branch, changed and staged files, and more for each session and folder, read-only.
+- **Worktrees.** Start a session in a new git worktree with Claude Code's own `--worktree` option, see which worktree each session runs in, and clean up when you are done.
+
+**Exploring**
+
+- More of the session tools that chat apps for Claude Code have.
+- A phone companion for the sessions on your Mac.
+
+Ideas are welcome: [open an issue](https://github.com/timothy-johnston/tim3/issues).
 
 ## Build from source
 
-Needs Xcode at `/Applications/Xcode.app`.
+Needs an Apple Silicon Mac with macOS 26 and Xcode 27 at `/Applications/Xcode.app`.
 
 ```sh
+git clone https://github.com/timothy-johnston/tim3.git
+cd tim3
 scripts/install.sh
 ```
 
-This builds tim3 and puts it in `/Applications`. The first run also builds libghostty, which downloads Zig and the Ghostty source.
+`scripts/install.sh` builds tim3 and puts it in `/Applications`. The first run also builds libghostty: it downloads Zig 0.17.0 and the Ghostty 1.4.0 source, and checks both against SHA-256 sums.
 
-## Test
+## Contributing
 
-```sh
-scripts/test.sh
-```
-
-This runs the unit tests and the UI tests. The UI tests take over the screen.
+Bug reports, ideas, and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, tests, and how changes are made.
 
 ## Docs
 
@@ -43,6 +121,13 @@ This runs the unit tests and the UI tests. The UI tests take over the screen.
 - [docs/CODE_STANDARDS.md](docs/CODE_STANDARDS.md): how the code is written and tested.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release.
 
+## Thanks
+
+- [Ghostty](https://ghostty.org), whose terminal engine (libghostty) runs every tim3 terminal.
+- [Sparkle](https://sparkle-project.org), for updates.
+- [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes), for the terminal themes.
+- T3 Code, for the layout tim3 starts from.
+
 ## License
 
-MIT. See [LICENSE](LICENSE). The licenses of the code and data tim3 includes are in [tim3/Resources/Licenses.txt](tim3/Resources/Licenses.txt), and in the app under Help > Licenses.
+MIT. See [LICENSE](LICENSE). The licenses of the code and data tim3 includes are in [tim3/Resources/Licenses.txt](tim3/Resources/Licenses.txt), and in the app under **Help > Licenses**.

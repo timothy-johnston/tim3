@@ -53,6 +53,7 @@ enum HelpContent {
             "**Go to Session…** (⌘P) finds sessions by title or folder name, archived ones too. Up and Down pick a result, Return shows it, and Escape closes the panel. Showing an archived session from here unarchives it.",
             "⌘1 to ⌘9 show your running terminals in the order you opened them. The Go menu lists them.",
             "Up and Down move through the sidebar when it has focus.",
+            "In full screen, the toolbar hides so the terminal gets the whole height. Move the pointer to the top of the screen to show it with the menu bar.",
         ]),
         HelpTopic(title: "Session Files", items: [
             "**Show Session Files** (⌥⌘0, or the toolbar button) opens a pane with the files Claude changed and read in the selected session, plus other uncommitted changes in the folder.",

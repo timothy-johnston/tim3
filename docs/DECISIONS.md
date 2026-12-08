@@ -235,3 +235,10 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - No question at first launch: most users keep `~/.claude`. When the folder has no sessions, the empty sidebar names the folder in use and offers the same chooser.
 - The choice changes only where tim3 reads. tim3 never sets `CLAUDE_CONFIG_DIR` for `claude` (BRIEF.md guardrail), so the user's shell config decides where `claude` saves.
 - Not detected from the login shell: running the user's interactive shell in the background to read the variable is slow and can print or prompt.
+## D33. Full screen hides the toolbar (after 0.1.0)
+
+- In full screen with the menu bar hidden, macOS 26 draws the toolbar as its own strip. The sidebar's panel then starts below the strip, and the strip shows a separate rounded cap above it, so the sidebar looks cut off from its toolbar. The Session Files pane shows a smaller seam. When the menu bar shows, the toolbar and panels join.
+- `windowToolbarFullScreenVisibility(.onHover)`: in full screen the toolbar hides and comes back with the menu bar when the pointer reaches the top of the screen. The terminal and the Session Files pane get the whole height, and the sidebar is one panel.
+- Not `.windowToolbarStyle(.unified)`: it joins the sidebar but not the Session Files pane, and it makes the toolbar about 14 pt taller in a normal window.
+- Every toolbar button has a menu item (File > New Session, View > Hide Sidebar, View > Appearance, View > Show Session Files), so nothing is out of reach while the toolbar hides.
+- The sidebar panel keeps the toolbar's height free above it, where the toolbar appears. That gap is the system layout.

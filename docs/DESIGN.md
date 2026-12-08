@@ -14,7 +14,7 @@ Precedents: VS Code, Obsidian, Figma UI3, and T3 Code's layout. Compact, calm, d
 | Element | Value | Precedent |
 |---|---|---|
 | Sidebar width | default 260, min 200, max 420 pt | VS Code 300/170, T3 256/208 |
-| Toolbar | unified compact (40 pt), no title text in the sidebar column | macOS 26 measured |
+| Toolbar | unified compact (40 pt), no title text in the sidebar column; hidden in full screen until the pointer reaches the top (D33) | macOS 26 measured |
 | Session row | 24 pt tall, 8 pt side inset, 5 pt corner radius | VS Code 22, Obsidian 25, macOS small 24 |
 | Project header | 26 pt tall, 10 pt gap above each group after the first | VS Code section 22, T3 32 |
 | Row title indent | 22 pt from the row's leading edge, in line with the header's folder name | T3 |

@@ -103,6 +103,7 @@ struct ContentView: View {
                 }
             }
         }
+        .windowToolbarFullScreenVisibility(.onHover)
         .navigationTitle(model.windowTitle)
         .navigationSubtitle(model.windowSubtitle)
         .onAppear { model.openMainWindow = openWindow }

@@ -8,6 +8,11 @@
 
 tim3 gives Claude Code the layout of a chat app, a session list on the left and a big canvas on the right, but the canvas is a real terminal running the real `claude`. Nothing sits between you and Claude Code.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/57f319ea-430a-4c4e-8c1d-ed5fe946e237">
+  <img alt="tim3 with the sessions sidebar and a session's recap" src="https://github.com/user-attachments/assets/c7f809b4-263f-4158-95a9-7448565ebe70">
+</picture>
+
 ## Why tim3
 
 Other apps that wrap Claude Code change what Claude sees, even if only a little. They run it through an SDK, or add their own system prompt, instructions, or tools.
@@ -38,6 +43,20 @@ You get the native Claude Code CLI, one to one. Claude gets the same context, to
 - **Themes.** Light and dark, curated terminal themes, or your own Ghostty colors.
 - **Picks up where you left off.** Terminals reopen when tim3 relaunches.
 - **Updates.** tim3 checks for a new version every two hours and shows what's new before it updates.
+
+**Session Files pane**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/db4a39ba-87db-4ecc-8b53-e643937c4127">
+  <img alt="The Session Files pane beside a session" src="https://github.com/user-attachments/assets/b680cf1e-afc4-4790-baee-0f9ebbb50f3a">
+</picture>
+
+**Go to Session (⌘P)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e00100aa-aae1-498f-aec8-fdceed033c7e">
+  <img alt="Go to Session finds sessions in every folder" src="https://github.com/user-attachments/assets/08cec3a8-ed0d-4318-9486-6eac3f9e7827">
+</picture>
 
 ## Install
 

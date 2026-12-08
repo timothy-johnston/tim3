@@ -51,6 +51,7 @@ This runs the `Tim3Core` unit tests (Swift Testing) and the UI tests (XCUITest).
 - The UI tests take over the screen for about 20 minutes. Don't use the Mac while they run: test keystrokes go to whichever app is in front.
 - The first run may ask you to allow Xcode to control the Mac.
 - Tests use made-up session files and a stand-in `claude` script from `TestSupport/`. They never run the real `claude` or touch your real `~/.claude`.
+- `scripts/readme-screenshots.sh` takes the README screenshots from made-up demo sessions (`scripts/make-demo-env.sh`). The images go to `build/readme/`.
 
 ## Make a change
 

@@ -8,5 +8,7 @@
 	<string>DS6zh3/7LiBJyBtxjWuvV4M6ADgrga127ynM1AlW5/g=</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>7200</integer>
 </dict>
 </plist>

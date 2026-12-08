@@ -16,5 +16,5 @@ The first public release.
 - ⌘-click a file path in the terminal to open the file.
 - Light and dark appearance, curated terminal themes, or your own Ghostty config.
 - Terminals reopen when tim3 relaunches.
-- tim3 checks for updates once a day and shows what's new before it updates.
+- tim3 checks for updates every two hours and shows what's new before it updates.
 - tim3 adds nothing to your Claude sessions: no flags, hooks, MCP servers, or instructions. It only reads Claude Code's files.

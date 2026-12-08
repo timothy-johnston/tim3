@@ -71,7 +71,7 @@ enum HelpContent {
             "tim3 runs git read-only, so it never changes your repositories.",
         ]),
         HelpTopic(title: "Updates", items: [
-            "tim3 checks for a new version once a day. When one is out, it shows what's new and asks before it updates.",
+            "tim3 checks for a new version every two hours. When one is out, it shows what's new and asks before it updates.",
             "**Check for Updates…** in the tim3 menu checks now.",
             "The check sends nothing about your sessions.",
         ]),

@@ -32,7 +32,7 @@ So Claude gets the same context in tim3 as in any terminal. [docs/BRIEF.md](docs
 - **Session Files pane.** The files Claude changed and read in a session, plus the folder's other uncommitted changes. ⌘-click a file path in the terminal to open it.
 - **Themes.** Light and dark, curated terminal themes, or your own Ghostty colors.
 - **Picks up where you left off.** Terminals reopen when tim3 relaunches.
-- **Updates.** tim3 checks for a new version once a day and shows what's new before it updates.
+- **Updates.** tim3 checks for a new version every two hours and shows what's new before it updates.
 
 ## Install
 
@@ -60,7 +60,7 @@ xattr -dr com.apple.quarantine /Applications/tim3.app
 
 ### Updates
 
-tim3 checks GitHub for a new version once a day. When one is out, it shows the release notes and asks before it updates. **tim3 > Check for Updates…** checks now.
+tim3 checks GitHub for a new version every two hours. No GitHub account is needed. When one is out, it shows the release notes and asks before it updates. **tim3 > Check for Updates…** checks now.
 
 ### Uninstall
 
@@ -71,7 +71,7 @@ Quit tim3, then delete `/Applications/tim3.app`. To remove its settings too, del
 - **Reads** Claude Code's session files in `$CLAUDE_CONFIG_DIR`, or `~/.claude` by default. Never writes to them.
 - **Writes** only its own settings (names, pins, archive, open terminals) to `~/Library/Application Support/tim3/tim3.json`.
 - **Runs git read-only** in a session's folder for the Session Files pane (`git --no-optional-locks status`), so it never changes your repositories.
-- **Connects** only to GitHub, once a day, to check for updates. The check sends nothing about your sessions. There is no analytics or tracking.
+- **Connects** only to GitHub, every two hours, to check for updates. The check sends nothing about your sessions. There is no analytics or tracking.
 
 ## Roadmap
 

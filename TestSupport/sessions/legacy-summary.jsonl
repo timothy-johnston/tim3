@@ -1,0 +1,2 @@
+{"type":"summary","summary":"Migrate CI to GitHub Actions","leafUuid":"f0000000-0000-4000-8000-000000000002"}
+{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"__CWD__","sessionId":"__ID__","version":"1.0.80","type":"user","message":{"role":"user","content":"Move our CI from Travis to GitHub Actions"},"uuid":"f0000000-0000-4000-8000-000000000001","timestamp":"__TIME__"}

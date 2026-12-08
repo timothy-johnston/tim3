@@ -1,0 +1,4 @@
+#!/bin/zsh -f
+export PATH="${0:A:h}:/usr/bin:/bin"
+export PROMPT='%1~ %# '
+exec /bin/zsh -f -i

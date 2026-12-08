@@ -1,0 +1,11 @@
+.DS_Store
+/vendor-build/
+/Vendor/
+/build/
+/DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+/Packages/Tim3Core/.build/
+/private/
+CLAUDE.local.md

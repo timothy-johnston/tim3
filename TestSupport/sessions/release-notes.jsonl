@@ -1,0 +1,2 @@
+{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"__CWD__","sessionId":"__ID__","version":"2.1.332","gitBranch":"main","type":"user","message":{"role":"user","content":"Draft the release notes for 2.4"},"uuid":"d0000000-0000-4000-8000-000000000001","timestamp":"__TIME__","entrypoint":"cli"}
+{"type":"ai-title","aiTitle":"Write release notes for 2.4","sessionId":"__ID__"}

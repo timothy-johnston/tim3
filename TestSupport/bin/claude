@@ -1,0 +1,51 @@
+#!/bin/zsh -f
+config="${CLAUDE_CONFIG_DIR:?}"
+logs="${TIM3_TEST_LOG_DIR:?}"
+print -r -- "pid=$$ cwd=$PWD args=$*" >> "$logs/claude.log"
+
+if [[ "$1" == "--resume" && -n "$2" ]]; then
+    session="$2"
+else
+    session="${(L)$(uuidgen)}"
+fi
+
+mkdir -p "$config/sessions"
+print -r -- "{\"pid\":$$,\"sessionId\":\"$session\",\"cwd\":\"$PWD\",\"status\":\"idle\"}" > "$config/sessions/$$.json"
+
+( while true; do date +%s > "$logs/heartbeat-$session"; sleep 1; done ) &
+heartbeat=$!
+project="$config/projects/${PWD//[^A-Za-z0-9]/-}"
+metadata() {
+    [[ -f "$project/$session.jsonl" ]] && print -r -- "{\"type\":\"$1\",\"sessionId\":\"$session\"}" >> "$project/$session.jsonl"
+}
+trap 'kill $heartbeat 2>/dev/null; rm -f "$config/sessions/$$.json"; metadata cost-state' EXIT
+trap 'exit 0' INT TERM HUP
+metadata permission-mode
+
+print -r -- "stand-in claude session $session"
+print -r -- "cwd $PWD"
+
+tool() {
+    local name="$1" file="$2" id="toolu_$RANDOM$RANDOM" now="$(date -u +%Y-%m-%dT%H:%M:%S.000Z)"
+    print -r -- "{\"type\":\"assistant\",\"timestamp\":\"$now\",\"sessionId\":\"$session\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"$id\",\"name\":\"$name\",\"input\":{\"file_path\":\"$file\"}}]}}" >> "$project/$session.jsonl"
+    print -r -- "{\"type\":\"user\",\"timestamp\":\"$now\",\"sessionId\":\"$session\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"$id\",\"content\":\"ok\"}]}}" >> "$project/$session.jsonl"
+}
+reply() {
+    local now="$(date -u +%Y-%m-%dT%H:%M:%S.000Z)"
+    print -r -- "{\"type\":\"assistant\",\"isSidechain\":false,\"timestamp\":\"$now\",\"sessionId\":\"$session\",\"message\":{\"role\":\"assistant\",\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}]}}" >> "$project/$session.jsonl"
+    print -r -- "replied"
+}
+while IFS= read -r line; do
+    [[ "$line" == "/exit" ]] && break
+    mkdir -p "$project"
+    print -r -- "{\"type\":\"user\",\"cwd\":\"$PWD\",\"entrypoint\":\"cli\",\"timestamp\":\"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\",\"sessionId\":\"$session\",\"message\":{\"role\":\"user\",\"content\":\"$line\"}}" >> "$project/$session.jsonl"
+    print -r -- "got: $line"
+    case "$line" in
+        notify-in\ *) ( sleep "${line#notify-in }"; printf '\e]777;notify;Claude Code;Waiting for input\a' ) & ;;
+        bell-in\ *) ( sleep "${line#bell-in }"; printf '\a' ) & ;;
+        reply-in\ *) ( sleep "${line#reply-in }"; reply ) & ;;
+        edit\ *) print -r -- "edited" >> "$PWD/${line#edit }"; tool Edit "$PWD/${line#edit }" ;;
+        read\ *) tool Read "$PWD/${line#read }" ;;
+        show\ *) printf '\e[2J\e[H%s\n' "${line#show }" ;;
+    esac
+done

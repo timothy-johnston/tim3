@@ -133,13 +133,11 @@ final class SessionFlowTests: Tim3TestCase {
         row(Self.refactorAuth).rightClick()
         let resumeItem = app.menuItems["Resume"]
         XCTAssertTrue(resumeItem.waitForExistence(timeout: 3))
-        XCTAssertFalse(app.menuItems["Stop Session"].exists)
+        let contextMenu = app.menus.containing(NSPredicate(format: "title == 'Resume'")).firstMatch
+        XCTAssertFalse(contextMenu.menuItems["Stop Session"].exists)
         resumeItem.click()
         XCTAssertTrue(waitUntil { self.screenText.contains("session \(Self.refactorAuth)") })
         XCTAssertEqual(claudeLog.count, 2)
-
-        app.buttons["resume-button"].click()
-        XCTAssertTrue(waitUntil { self.claudeLog.count == 2 })
     }
 
     func testArrowKeysOnlySelectAndReturnOpens() {

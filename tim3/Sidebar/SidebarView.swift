@@ -346,6 +346,9 @@ struct SessionRow: View {
         if row.isRunning {
             if row.sessionID != nil { Divider() }
             Button("Stop Session") { model.perform(.stopSession, on: [row]) }
+            if row.sessionID != nil, !row.isArchived {
+                Button("Stop and Archive") { model.perform(.stopAndArchive, on: [row]) }
+            }
         }
     }
 }
@@ -367,6 +370,9 @@ struct BatchMenu: View {
             Divider()
             button(.stopSession)
         }
+        if !batch.toStopAndArchive.isEmpty {
+            button(.stopAndArchive)
+        }
     }
 
     private func button(_ action: RowAction) -> some View {
@@ -381,6 +387,7 @@ enum RowAction: Hashable {
     case archive
     case unarchive
     case stopSession
+    case stopAndArchive
 
     static func actions(for batch: SessionBatch) -> [RowAction] {
         var actions: [RowAction] = []
@@ -401,6 +408,7 @@ enum RowAction: Hashable {
         case .archive: "Archive"
         case .unarchive: "Unarchive"
         case .stopSession: "Stop Session"
+        case .stopAndArchive: "Stop and Archive"
         }
     }
 
@@ -413,6 +421,7 @@ enum RowAction: Hashable {
         case .archive: return "Archive \(Self.sessions(batch.toArchive.count))"
         case .unarchive: return "Unarchive \(Self.sessions(batch.toUnarchive.count))"
         case .stopSession: return "Stop \(Self.sessions(batch.running.count))"
+        case .stopAndArchive: return "Stop and Archive \(Self.sessions(batch.toStopAndArchive.count))"
         }
     }
 
@@ -428,6 +437,7 @@ enum RowAction: Hashable {
         case .archive: "archivebox"
         case .unarchive: "tray.and.arrow.up"
         case .stopSession: "stop.circle"
+        case .stopAndArchive: "archivebox.circle"
         }
     }
 
@@ -439,6 +449,7 @@ enum RowAction: Hashable {
         case .archive: "archive"
         case .unarchive: "unarchive"
         case .stopSession: "stop-session"
+        case .stopAndArchive: "stop-and-archive"
         }
     }
 }

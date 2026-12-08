@@ -7,6 +7,7 @@ Each release of tim3, newest first. Versions follow semantic versioning. While t
 - Close Terminal is now **Stop Session**, everywhere: the right-click menu, the hover button, File > Stop Session (⌘W), and "Stop 3 Sessions" for a selection.
 - A session that isn't running has **Resume** in its right-click menu.
 - Stop Session explains what happens: Claude Code quits, its terminal closes, the session stays in the list, and Resume picks it up again. **Don't ask again** turns the question off.
+- **Stop and Archive** in a running session's right-click menu stops it and archives it in one step. It works on a selection too.
 - Help explains how to quit Claude Code but keep the shell: type `/exit`.
 - If your Claude Code folder isn't `~/.claude`, choose it with **File > Choose Claude Code Folder…**, or from the empty sidebar.
 

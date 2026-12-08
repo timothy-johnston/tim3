@@ -113,14 +113,16 @@ import Testing
             row(.session("pinned"), pinned: true),
             row(.session("archived"), archived: true),
             row(.session("running"), running: true, reply: true),
+            row(.session("running-archived"), running: true, archived: true),
             row(.terminal(fresh), running: true),
         ])
 
         #expect(batch.unread == [.session("running")])
-        #expect(batch.toPin == ["plain", "archived", "running"])
+        #expect(batch.toPin == ["plain", "archived", "running", "running-archived"])
         #expect(batch.toUnpin == ["pinned"])
         #expect(batch.toArchive == ["plain", "pinned"])
-        #expect(batch.toUnarchive == ["archived"])
-        #expect(batch.running == [.session("running"), .terminal(fresh)])
+        #expect(batch.toUnarchive == ["archived", "running-archived"])
+        #expect(batch.running == [.session("running"), .session("running-archived"), .terminal(fresh)])
+        #expect(batch.toStopAndArchive == ["running"])
     }
 }

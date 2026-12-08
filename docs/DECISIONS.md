@@ -225,6 +225,7 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - A session that isn't running has **Resume** at the top of its context menu, so the menu shows one of the pair.
 - The question explains the result and the way back: "Claude Code quits and its terminal closes. The session stays in the list, and Resume picks it up again." It shows only while a process other than the shell runs, as before. Its **Don't ask again** checkbox (the standard `NSAlert` suppression button) sets `asksBeforeStopping` to false in `tim3.json`; it takes effect only when the user confirms.
 - No toast: after a stop, the canvas already shows "Not running" with the Resume button.
+- **Stop and Archive** in the context menu does both steps for a session the user is done with. It uses the same question, worded for archiving, and the same Don't ask again setting. It is in menus only: a third hover button on a running row would crowd it. It skips rows that are already archived.
 - No separate "End Claude Code session" action that keeps the shell. Typing `/exit` already does that. For tim3 to do it, it would have to type into Claude Code's prompt or signal its process, which could wipe out a half-typed prompt. Help names `/exit` instead.
 
 ## D32. Choose the Claude Code folder (after 0.1.0)

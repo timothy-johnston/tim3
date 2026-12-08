@@ -509,42 +509,59 @@ final class AppModel {
         stopSessions([selection])
     }
 
-    func stopSessions(_ ids: [RowID]) {
+    func stopSessions(_ ids: [RowID], archiving: Bool = false) {
         let targets = terminals.filter { content.rowID(forTerminal: $0.id).map(ids.contains) == true }
         guard !targets.isEmpty else { return }
         guard settings.asksBeforeStopping, targets.contains(where: \.view.hasRunningProcess) else {
-            targets.forEach(remove)
+            stop(targets, archiving: archiving)
             return
         }
         let alert = NSAlert()
-        if targets.count == 1 {
+        switch (targets.count, archiving) {
+        case (1, false):
             alert.messageText = "Stop this session?"
             alert.informativeText = "Claude Code quits and its terminal closes. The session stays in the list, and Resume picks it up again."
             alert.addButton(withTitle: "Stop Session")
-        } else {
+        case (_, false):
             alert.messageText = "Stop \(targets.count) sessions?"
             alert.informativeText = "Claude Code quits and the terminals close. The sessions stay in the list, and Resume picks each one up again."
             alert.addButton(withTitle: "Stop Sessions")
+        case (1, true):
+            alert.messageText = "Stop and archive this session?"
+            alert.informativeText = "Claude Code quits and its terminal closes. The session moves to its folder's Archived list."
+            alert.addButton(withTitle: "Stop and Archive")
+        case (_, true):
+            alert.messageText = "Stop and archive \(targets.count) sessions?"
+            alert.informativeText = "Claude Code quits and the terminals close. The sessions move to their folders' Archived lists."
+            alert.addButton(withTitle: "Stop and Archive")
         }
         alert.addButton(withTitle: "Cancel")
         alert.showsSuppressionButton = true
         alert.suppressionButton?.title = "Don't ask again"
         guard let window = targets[0].view.window ?? NSApp.keyWindow else {
-            finishStopping(targets, response: alert.runModal(), suppress: alert.suppressionButton?.state == .on)
+            finishStopping(targets, archiving: archiving, response: alert.runModal(), suppress: alert.suppressionButton?.state == .on)
             return
         }
         alert.beginSheetModal(for: window) { [weak self] response in
-            self?.finishStopping(targets, response: response, suppress: alert.suppressionButton?.state == .on)
+            self?.finishStopping(targets, archiving: archiving, response: response, suppress: alert.suppressionButton?.state == .on)
         }
     }
 
-    private func finishStopping(_ targets: [Terminal], response: NSApplication.ModalResponse, suppress: Bool) {
+    private func finishStopping(_ targets: [Terminal], archiving: Bool, response: NSApplication.ModalResponse, suppress: Bool) {
         guard response == .alertFirstButtonReturn else { return }
         if suppress {
             settings.asksBeforeStopping = false
             save()
         }
+        stop(targets, archiving: archiving)
+    }
+
+    private func stop(_ targets: [Terminal], archiving: Bool) {
+        let sessionIDs = targets.compactMap(\.sessionID)
         targets.forEach(remove)
+        if archiving {
+            archive(sessionIDs)
+        }
     }
 
     private func remove(_ terminal: Terminal) {
@@ -607,6 +624,7 @@ final class AppModel {
         case .archive: archive(batch.toArchive)
         case .unarchive: unarchive(batch.toUnarchive)
         case .stopSession: stopSessions(batch.running)
+        case .stopAndArchive: stopSessions(batch.toStopAndArchive.map(RowID.session), archiving: true)
         }
         rowSelection.select(selection)
     }

@@ -269,6 +269,24 @@ final class PinArchiveTests: Tim3TestCase {
         })
     }
 
+    func testStopAndArchiveStopsTheSessionAndArchivesIt() {
+        launch()
+        resume(Self.loginBug)
+        XCTAssertTrue(waitUntil { self.screenText.contains("session \(Self.loginBug)") })
+
+        row(Self.loginBug).rightClick()
+        let stopAndArchive = app.menuItems["Stop and Archive"]
+        XCTAssertTrue(stopAndArchive.waitForExistence(timeout: 3))
+        stopAndArchive.click()
+        XCTAssertTrue(app.staticTexts["Stop and archive this session?"].waitForExistence(timeout: 5))
+        checkpoint("32-stop-and-archive")
+        app.buttons["Stop and Archive"].click()
+
+        XCTAssertTrue(waitUntil { self.savedSet("archivedSessions")?.contains(Self.loginBug) == true })
+        XCTAssertTrue(waitUntil { !self.row(Self.loginBug).exists })
+        XCTAssertTrue(waitUntil { (self.settingsJSON["openTerminals"] as? [Any])?.count == 0 })
+    }
+
     private func click(_ sessionID: String, with modifiers: XCUIElement.KeyModifierFlags) {
         XCUIElement.perform(withKeyModifiers: modifiers) {
             row(sessionID).click()

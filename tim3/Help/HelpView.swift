@@ -20,6 +20,7 @@ enum HelpContent {
             "A session that isn't running shows a recap: Claude Code's own recap (when recaps are on in Claude Code's `/config`), your last prompt, and Claude's last reply. Click **Resume**, or press Return in the sidebar, to run `claude --resume` in the session's folder.",
             "A green dot marks a session whose terminal is running. Terminals keep running when you show another session.",
             "**Stop Session** (⌘W) quits Claude Code and closes its terminal. The session stays in the list, and **Resume** picks it up again. A session's right-click menu has Resume or Stop Session.",
+            "**Stop and Archive**, in a running session's right-click menu, stops the session and moves it to its folder's Archived list in one step.",
             "Stop Session asks first while Claude Code runs. **Don't ask again** turns the question off.",
             "To quit Claude Code but keep the terminal's shell, type `/exit` in the terminal.",
         ]),

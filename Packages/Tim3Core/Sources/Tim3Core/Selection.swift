@@ -72,4 +72,8 @@ public struct SessionBatch: Sendable {
     public var running: [RowID] {
         rows.filter(\.isRunning).map(\.id)
     }
+
+    public var toStopAndArchive: [String] {
+        rows.filter { $0.isRunning && !$0.isArchived }.compactMap(\.sessionID)
+    }
 }

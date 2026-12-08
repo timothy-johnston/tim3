@@ -19,7 +19,9 @@ enum HelpContent {
             "Click a session to show it. A click never starts a session.",
             "A session that isn't running shows a recap: Claude Code's own recap (when recaps are on in Claude Code's `/config`), your last prompt, and Claude's last reply. Click **Resume**, or press Return in the sidebar, to run `claude --resume` in the session's folder.",
             "A green dot marks a session whose terminal is running. Terminals keep running when you show another session.",
-            "**Close Terminal** (⌘W) ends the terminal and the Claude process in it. The session stays in the list.",
+            "**Stop Session** (⌘W) quits Claude Code and closes its terminal. The session stays in the list, and **Resume** picks it up again. A session's right-click menu has Resume or Stop Session.",
+            "Stop Session asks first while Claude Code runs. **Don't ask again** turns the question off.",
+            "To quit Claude Code but keep the terminal's shell, type `/exit` in the terminal.",
         ]),
         HelpTopic(title: "New Sessions", items: [
             "**New Session** (⌘N) runs `claude` in your default folder. With no default folder, it asks for a folder.",
@@ -33,7 +35,7 @@ enum HelpContent {
             "The dot clears when you show the session, or with **Mark as Read**.",
         ]),
         HelpTopic(title: "Organize", items: [
-            "Point to a session, or select it while the sidebar has focus, to show its buttons: Mark as Read, Pin or Unpin, Archive or Unarchive, and Close Terminal.",
+            "Point to a session, or select it while the sidebar has focus, to show its buttons: Mark as Read, Pin or Unpin, Archive or Unarchive, and Stop Session.",
             "**Rename…** is in a session's right-click menu. Return saves, Escape cancels, and an empty name brings back Claude Code's title. **Reset Name** removes your name.",
             "**Pin** moves a session to the Pinned section at the top. You can also drag a session onto Pinned. Drag it onto a folder to unpin it.",
             "**Archive** moves a session into its folder's dimmed **Archived** row, at the end of the folder. Click **Archived** to show or hide those sessions. Running sessions can't be archived.",
@@ -83,7 +85,7 @@ enum HelpContent {
     static let shortcuts: [HelpShortcut] = [
         HelpShortcut(keys: "⌘N", action: "New Session"),
         HelpShortcut(keys: "⇧⌘N", action: "New Session in Folder…"),
-        HelpShortcut(keys: "⌘W", action: "Close Terminal"),
+        HelpShortcut(keys: "⌘W", action: "Stop Session"),
         HelpShortcut(keys: "⇧⌘W", action: "Close Window (quits tim3)"),
         HelpShortcut(keys: "⌘P", action: "Go to Session…"),
         HelpShortcut(keys: "⌘1 – ⌘9", action: "Show a running terminal"),

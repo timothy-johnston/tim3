@@ -308,6 +308,10 @@ struct SessionRow: View {
 
     @ViewBuilder
     private var menu: some View {
+        if let sessionID = row.sessionID, !row.isRunning {
+            Button("Resume") { model.resume(sessionID) }
+            Divider()
+        }
         if row.hasNewReply {
             Button("Mark as Read") { model.perform(.markAsRead, on: [row]) }
             Divider()
@@ -332,7 +336,7 @@ struct SessionRow: View {
         }
         if row.isRunning {
             if row.sessionID != nil { Divider() }
-            Button("Close Terminal") { model.perform(.closeTerminal, on: [row]) }
+            Button("Stop Session") { model.perform(.stopSession, on: [row]) }
         }
     }
 }
@@ -350,9 +354,9 @@ struct BatchMenu: View {
         ForEach([RowAction.pin, .unpin, .archive, .unarchive].filter(actions.contains), id: \.self) { action in
             button(action)
         }
-        if actions.contains(.closeTerminal) {
+        if actions.contains(.stopSession) {
             Divider()
-            button(.closeTerminal)
+            button(.stopSession)
         }
     }
 
@@ -367,7 +371,7 @@ enum RowAction: Hashable {
     case unpin
     case archive
     case unarchive
-    case closeTerminal
+    case stopSession
 
     static func actions(for batch: SessionBatch) -> [RowAction] {
         var actions: [RowAction] = []
@@ -376,7 +380,7 @@ enum RowAction: Hashable {
         if !batch.toUnpin.isEmpty { actions.append(.unpin) }
         if !batch.toArchive.isEmpty { actions.append(.archive) }
         if !batch.toUnarchive.isEmpty { actions.append(.unarchive) }
-        if !batch.running.isEmpty { actions.append(.closeTerminal) }
+        if !batch.running.isEmpty { actions.append(.stopSession) }
         return actions
     }
 
@@ -387,7 +391,7 @@ enum RowAction: Hashable {
         case .unpin: "Unpin"
         case .archive: "Archive"
         case .unarchive: "Unarchive"
-        case .closeTerminal: "Close Terminal"
+        case .stopSession: "Stop Session"
         }
     }
 
@@ -399,9 +403,7 @@ enum RowAction: Hashable {
         case .unpin: return "Unpin \(Self.sessions(batch.toUnpin.count))"
         case .archive: return "Archive \(Self.sessions(batch.toArchive.count))"
         case .unarchive: return "Unarchive \(Self.sessions(batch.toUnarchive.count))"
-        case .closeTerminal:
-            let count = batch.running.count
-            return count == 1 ? "Close 1 Terminal" : "Close \(count) Terminals"
+        case .stopSession: return "Stop \(Self.sessions(batch.running.count))"
         }
     }
 
@@ -416,7 +418,7 @@ enum RowAction: Hashable {
         case .unpin: "pin.slash"
         case .archive: "archivebox"
         case .unarchive: "tray.and.arrow.up"
-        case .closeTerminal: "xmark"
+        case .stopSession: "stop.circle"
         }
     }
 
@@ -427,7 +429,7 @@ enum RowAction: Hashable {
         case .unpin: "unpin"
         case .archive: "archive"
         case .unarchive: "unarchive"
-        case .closeTerminal: "close-terminal"
+        case .stopSession: "stop-session"
         }
     }
 }

@@ -134,7 +134,7 @@ struct AppCommands: Commands {
                 .disabled(model.defaultFolder == nil)
         }
         CommandGroup(replacing: .saveItem) {
-            Button("Close Terminal") { model.closeSelectedTerminal() }
+            Button("Stop Session") { model.stopSelectedSession() }
                 .keyboardShortcut("w")
                 .disabled(model.selectedTerminal == nil)
             Button("Close Window") { NSApp.keyWindow?.performClose(nil) }

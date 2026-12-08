@@ -88,7 +88,8 @@ import Testing
             archivedSessions: ["b", "c"],
             expandedArchives: ["/x"],
             pinnedCollapsed: true,
-            showsSessionFiles: true
+            showsSessionFiles: true,
+            asksBeforeStopping: false
         )
 
         try store.save(settings)

@@ -87,7 +87,27 @@ final class SessionFlowTests: Tim3TestCase {
         checkpoint("05-switched-back")
     }
 
-    func testCloseTerminalEndsItAndShowsTheResumePlaceholder() {
+    func testDontAskAgainStopsSessionsWithoutTheQuestion() {
+        launch()
+        resume(Self.loginBug)
+        XCTAssertTrue(waitUntil { self.screenText.contains("session \(Self.loginBug)") })
+
+        app.typeKey("w", modifierFlags: .command)
+        let dontAsk = app.checkBoxes["Don't ask again"]
+        XCTAssertTrue(dontAsk.waitForExistence(timeout: 5))
+        dontAsk.click()
+        app.buttons["Stop Session"].click()
+        XCTAssertTrue(waitUntil { (self.row(Self.loginBug).value as? String) == "Not running" })
+        XCTAssertTrue(waitUntil { self.settingsJSON["asksBeforeStopping"] as? Bool == false })
+
+        resume(Self.loginBug)
+        XCTAssertTrue(waitUntil { (self.row(Self.loginBug).value as? String) != "Not running" })
+        app.typeKey("w", modifierFlags: .command)
+        XCTAssertTrue(waitUntil { (self.row(Self.loginBug).value as? String) == "Not running" })
+        XCTAssertFalse(app.staticTexts["Stop this session?"].exists)
+    }
+
+    func testStopSessionEndsItAndShowsTheResumePlaceholder() {
         launch()
 
         resume(Self.refactorAuth)
@@ -96,9 +116,10 @@ final class SessionFlowTests: Tim3TestCase {
         XCTAssertLessThan(row(Self.loginBug).frame.minY, row(Self.refactorAuth).frame.minY)
 
         app.typeKey("w", modifierFlags: .command)
-        let close = app.buttons["Close"]
-        XCTAssertTrue(close.waitForExistence(timeout: 5))
-        close.click()
+        XCTAssertTrue(app.staticTexts["Stop this session?"].waitForExistence(timeout: 5))
+        let stop = app.buttons["Stop Session"]
+        XCTAssertTrue(stop.exists)
+        stop.click()
 
         XCTAssertTrue(app.buttons["resume-button"].waitForExistence(timeout: 5))
         XCTAssertTrue(waitUntil { (self.row(Self.refactorAuth).value as? String) == "Not running" })
@@ -108,6 +129,14 @@ final class SessionFlowTests: Tim3TestCase {
         XCTAssertLessThan(row(Self.loginBug).frame.minY, row(Self.refactorAuth).frame.minY)
         XCTAssertLessThan(row(Self.refactorAuth).frame.minY, row(Self.darkMode).frame.minY)
         checkpoint("06-closed-terminal")
+
+        row(Self.refactorAuth).rightClick()
+        let resumeItem = app.menuItems["Resume"]
+        XCTAssertTrue(resumeItem.waitForExistence(timeout: 3))
+        XCTAssertFalse(app.menuItems["Stop Session"].exists)
+        resumeItem.click()
+        XCTAssertTrue(waitUntil { self.screenText.contains("session \(Self.refactorAuth)") })
+        XCTAssertEqual(claudeLog.count, 2)
 
         app.buttons["resume-button"].click()
         XCTAssertTrue(waitUntil { self.claudeLog.count == 2 })

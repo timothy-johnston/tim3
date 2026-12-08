@@ -64,7 +64,7 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 
 - A new terminal shows as a "New session" row at the top of its folder until `sessions/<pid>.json` names its session and that session file has a prompt. Then the row becomes the session's row, and the selection follows it.
 - When the shell in a terminal exits, tim3 removes the terminal. Its session row stays and shows the Resume placeholder.
-- Close Terminal (⌘W) asks first when a process other than the shell runs (Ghostty's `needs_confirm_quit`). Quit asks the same question for all terminals.
+- Stop Session (⌘W; named Close Terminal before D31) asks first when a process other than the shell runs (Ghostty's `needs_confirm_quit`). Quit asks the same question for all terminals.
 - tim3 has one window, and closing it quits tim3, through the same question. A SwiftUI `Window` scene offers no way to reopen a closed window, so a closed window with live terminals would hide them. If the user cancels, the window opens again with its terminals.
 
 ## D11. Attention dots (v2; the trigger is replaced by D20)
@@ -218,3 +218,11 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - `io.github.timothy-johnston.tim3`: reverse DNS of a domain the maintainer controls (GitHub Pages), as Apple asks. The earlier `dev.tim3.app` used a domain nobody on the project owns. Dev builds add `.dev`; the UI test runner is `io.github.timothy-johnston.tim3.uitests`.
 - The support folders keep their names (`tim3`, `tim3-dev`), so settings carry over from builds with the earlier ID.
 - `os.Logger` uses the bundle ID as its subsystem.
+
+## D31. Stop Session (after 0.1.0)
+
+- "Close Terminal" left users unsure what happens to the Claude Code session. The rest of the app speaks in sessions ("Not running", "Resume"), so the action is now **Stop Session** everywhere: the context menu, the hover button (`stop.circle`), File > Stop Session (⌘W), and "Stop N Sessions" for a selection. It does what Close Terminal did.
+- A session that isn't running has **Resume** at the top of its context menu, so the menu shows one of the pair.
+- The question explains the result and the way back: "Claude Code quits and its terminal closes. The session stays in the list, and Resume picks it up again." It shows only while a process other than the shell runs, as before. Its **Don't ask again** checkbox (the standard `NSAlert` suppression button) sets `asksBeforeStopping` to false in `tim3.json`; it takes effect only when the user confirms.
+- No toast: after a stop, the canvas already shows "Not running" with the Resume button.
+- No separate "End Claude Code session" action that keeps the shell. Typing `/exit` already does that. For tim3 to do it, it would have to type into Claude Code's prompt or signal its process, which could wipe out a half-typed prompt. Help names `/exit` instead.

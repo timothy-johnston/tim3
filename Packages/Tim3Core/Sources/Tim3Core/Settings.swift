@@ -63,6 +63,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
     public var expandedArchives: Set<String>
     public var pinnedCollapsed: Bool
     public var showsSessionFiles: Bool
+    public var asksBeforeStopping: Bool
 
     public init(
         appearance: Appearance = .system,
@@ -76,7 +77,8 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         archivedSessions: Set<String> = [],
         expandedArchives: Set<String> = [],
         pinnedCollapsed: Bool = false,
-        showsSessionFiles: Bool = false
+        showsSessionFiles: Bool = false,
+        asksBeforeStopping: Bool = true
     ) {
         self.appearance = appearance
         self.terminalTheme = terminalTheme
@@ -90,6 +92,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         self.expandedArchives = expandedArchives
         self.pinnedCollapsed = pinnedCollapsed
         self.showsSessionFiles = showsSessionFiles
+        self.asksBeforeStopping = asksBeforeStopping
     }
 
     public init(from decoder: Decoder) throws {
@@ -106,6 +109,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         expandedArchives = (try? container.decode(Set<String>.self, forKey: .expandedArchives)) ?? []
         pinnedCollapsed = (try? container.decode(Bool.self, forKey: .pinnedCollapsed)) ?? false
         showsSessionFiles = (try? container.decode(Bool.self, forKey: .showsSessionFiles)) ?? false
+        asksBeforeStopping = (try? container.decode(Bool.self, forKey: .asksBeforeStopping)) ?? true
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -122,6 +126,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         try container.encode(expandedArchives.sorted(), forKey: .expandedArchives)
         try container.encode(pinnedCollapsed, forKey: .pinnedCollapsed)
         try container.encode(showsSessionFiles, forKey: .showsSessionFiles)
+        try container.encode(asksBeforeStopping, forKey: .asksBeforeStopping)
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -137,6 +142,7 @@ public struct Tim3Settings: Codable, Equatable, Sendable {
         case expandedArchives
         case pinnedCollapsed
         case showsSessionFiles
+        case asksBeforeStopping
     }
 }
 

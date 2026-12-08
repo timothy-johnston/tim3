@@ -457,40 +457,47 @@ final class AppModel {
         alert.runModal()
     }
 
-    func closeSelectedTerminal() {
+    func stopSelectedSession() {
         guard let selection else { return }
-        closeTerminal(selection)
+        stopSessions([selection])
     }
 
-    func closeTerminal(_ id: RowID) {
-        closeTerminals([id])
-    }
-
-    func closeTerminals(_ ids: [RowID]) {
+    func stopSessions(_ ids: [RowID]) {
         let targets = terminals.filter { content.rowID(forTerminal: $0.id).map(ids.contains) == true }
         guard !targets.isEmpty else { return }
-        guard targets.contains(where: \.view.hasRunningProcess) else {
+        guard settings.asksBeforeStopping, targets.contains(where: \.view.hasRunningProcess) else {
             targets.forEach(remove)
             return
         }
         let alert = NSAlert()
         if targets.count == 1 {
-            alert.messageText = "Close this terminal?"
-            alert.informativeText = "A process is still running in it. Closing the terminal ends the process."
+            alert.messageText = "Stop this session?"
+            alert.informativeText = "Claude Code quits and its terminal closes. The session stays in the list, and Resume picks it up again."
+            alert.addButton(withTitle: "Stop Session")
         } else {
-            alert.messageText = "Close \(targets.count) terminals?"
-            alert.informativeText = "Closing them ends the processes that are still running in them."
+            alert.messageText = "Stop \(targets.count) sessions?"
+            alert.informativeText = "Claude Code quits and the terminals close. The sessions stay in the list, and Resume picks each one up again."
+            alert.addButton(withTitle: "Stop Sessions")
         }
-        alert.addButton(withTitle: "Close")
         alert.addButton(withTitle: "Cancel")
+        alert.showsSuppressionButton = true
+        alert.suppressionButton?.title = "Don't ask again"
         guard let window = targets[0].view.window ?? NSApp.keyWindow else {
-            if alert.runModal() == .alertFirstButtonReturn { targets.forEach(remove) }
+            finishStopping(targets, response: alert.runModal(), suppress: alert.suppressionButton?.state == .on)
             return
         }
         alert.beginSheetModal(for: window) { [weak self] response in
-            guard response == .alertFirstButtonReturn, let self else { return }
-            targets.forEach(self.remove)
+            self?.finishStopping(targets, response: response, suppress: alert.suppressionButton?.state == .on)
         }
+    }
+
+    private func finishStopping(_ targets: [Terminal], response: NSApplication.ModalResponse, suppress: Bool) {
+        guard response == .alertFirstButtonReturn else { return }
+        if suppress {
+            settings.asksBeforeStopping = false
+            save()
+        }
+        targets.forEach(remove)
     }
 
     private func remove(_ terminal: Terminal) {
@@ -552,7 +559,7 @@ final class AppModel {
         case .unpin: unpin(batch.toUnpin)
         case .archive: archive(batch.toArchive)
         case .unarchive: unarchive(batch.toUnarchive)
-        case .closeTerminal: closeTerminals(batch.running)
+        case .stopSession: stopSessions(batch.running)
         }
         rowSelection.select(selection)
     }

@@ -87,7 +87,7 @@ final class PinArchiveTests: Tim3TestCase {
         let pin = app.buttons["pin-\(Self.legacySummary)"]
         XCTAssertTrue(pin.waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["archive-\(Self.legacySummary)"].exists)
-        XCTAssertFalse(app.buttons["close-terminal-\(Self.legacySummary)"].exists)
+        XCTAssertFalse(app.buttons["stop-session-\(Self.legacySummary)"].exists)
         checkpoint("25-row-actions")
         pin.click()
         XCTAssertTrue(waitUntil { self.savedSet("pinnedSessions") == [Self.legacySummary] })
@@ -248,7 +248,7 @@ final class PinArchiveTests: Tim3TestCase {
         checkpoint("30-dragged-selection")
     }
 
-    func testClosingManyTerminalsAsksOnce() {
+    func testStoppingManySessionsAsksOnce() {
         launch()
         resume(Self.loginBug)
         resume(Self.refactorAuth)
@@ -257,12 +257,12 @@ final class PinArchiveTests: Tim3TestCase {
         XCTAssertTrue(waitUntil { self.row(Self.refactorAuth).isSelected && self.row(Self.loginBug).isSelected })
 
         row(Self.loginBug).rightClick()
-        let closeAll = app.menuItems["Close 2 Terminals"]
-        XCTAssertTrue(closeAll.waitForExistence(timeout: 3))
+        let stopAll = app.menuItems["Stop 2 Sessions"]
+        XCTAssertTrue(stopAll.waitForExistence(timeout: 3))
         XCTAssertFalse(app.menuItems["Archive 2 Sessions"].exists)
-        closeAll.click()
-        XCTAssertTrue(app.staticTexts["Close 2 terminals?"].waitForExistence(timeout: 5))
-        app.buttons["Close"].click()
+        stopAll.click()
+        XCTAssertTrue(app.staticTexts["Stop 2 sessions?"].waitForExistence(timeout: 5))
+        app.buttons["Stop Sessions"].click()
         XCTAssertTrue(waitUntil {
             (self.row(Self.loginBug).value as? String) == "Not running"
                 && (self.row(Self.refactorAuth).value as? String) == "Not running"

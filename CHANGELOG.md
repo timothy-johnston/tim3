@@ -2,6 +2,13 @@
 
 Each release of tim3, newest first. Versions follow semantic versioning. While tim3 is in beta (0.x), a minor version adds features and a patch version only fixes bugs.
 
+## Unreleased
+
+- Close Terminal is now **Stop Session**, everywhere: the right-click menu, the hover button, File > Stop Session (⌘W), and "Stop 3 Sessions" for a selection.
+- A session that isn't running has **Resume** in its right-click menu.
+- Stop Session explains what happens: Claude Code quits, its terminal closes, the session stays in the list, and Resume picks it up again. **Don't ask again** turns the question off.
+- Help explains how to quit Claude Code but keep the shell: type `/exit`.
+
 ## 0.1.0
 
 The first public release.

@@ -59,7 +59,7 @@ The system accent color stays for focus rings, the default button, text selectio
 ## Components
 
 - **Session row**: title (one line, truncated at the tail), relative time of the last message on the right (DECISIONS.md D24). A 6 pt `running` dot replaces nothing; it sits left of the title in the indent when the session has a live terminal. Hover shows `rowHover`; selection shows `rowSelected`, on every selected row (DECISIONS.md D27).
-- **Row actions** (DECISIONS.md D21): on hover, and on the selected row while the sidebar has focus, the relative time gives way to 20 pt plain icon buttons in `textSecondary`, each with a tooltip: `checkmark.circle` Mark as Read, `pin` Pin or `pin.slash` Unpin, `archivebox` Archive or `tray.and.arrow.up` Unarchive, `xmark` Close Terminal. Only the actions that apply show. On a row that is part of a multi-selection, the buttons act on every selected row, and the tooltip says how many ("Archive 14 Sessions").
+- **Row actions** (DECISIONS.md D21): on hover, and on the selected row while the sidebar has focus, the relative time gives way to 20 pt plain icon buttons in `textSecondary`, each with a tooltip: `checkmark.circle` Mark as Read, `pin` Pin or `pin.slash` Unpin, `archivebox` Archive or `tray.and.arrow.up` Unarchive, `stop.circle` Stop Session. Only the actions that apply show. On a row that is part of a multi-selection, the buttons act on every selected row, and the tooltip says how many ("Archive 14 Sessions").
 - **New reply dot**: a 7 pt dot in the system accent color replaces the `running` dot when Claude finished a reply since you last looked (DECISIONS.md D20), and the title turns semibold. When the folder is collapsed, the dot shows after the folder name.
 - **Drag to pin**: a dragged session row drops on the Pinned section to pin, or on a folder header or unpinned row to unpin. The drop target shows `rowSelected`. Dragging a selected row moves every selected session; its preview is a `rowSelected` capsule with "N Sessions" in 13 pt medium.
 - **Project header**: chevron, folder name, and on hover a `plus` button (new session in this folder) on the right. Full path in the tooltip.
@@ -74,11 +74,11 @@ The system accent color stays for focus rings, the default button, text selectio
 
 ## Menus
 
-- **File**: New Session (⌘N; "New Session…" when no default folder is set), New Session in Folder… (⇧⌘N), Set Default Folder…, Clear Default Folder, then Close Terminal (⌘W), Close Window (⇧⌘W). Closing the window quits tim3, after the quit question when a process runs.
+- **File**: New Session (⌘N; "New Session…" when no default folder is set), New Session in Folder… (⇧⌘N), Set Default Folder…, Clear Default Folder, then Stop Session (⌘W), Close Window (⇧⌘W). Closing the window quits tim3, after the quit question when a process runs.
 - **View**: Appearance (System, Light, Dark), Terminal Theme (the theme list), Show Session Files (⌥⌘0, as in Xcode; Ghostty has no default binding for it), Show/Hide Sidebar (system).
 - **Session files context menu**: Open, Open With (apps sorted by name), Reveal in Finder, Copy Path. It acts on every selected file.
 - **Go**: Go to Session… (⌘P), then the running terminals by title, ⌘1 to ⌘9, in the order they were opened.
-- **Session row context menu**: Mark as Read (only with the new reply dot), then Rename…, Reset Name (only when renamed), Copy Session ID, then Pin or Unpin, Archive (only when not running) or Unarchive, then Close Terminal (only when running). On a row that is part of a multi-selection, the menu holds the batch actions instead, each with its count: Mark N as Read, Pin N Sessions, Unpin N Sessions, Archive N Sessions, Unarchive N Sessions, Close N Terminals.
+- **Session row context menu**: Resume (only when not running), then Mark as Read (only with the new reply dot), then Rename…, Reset Name (only when renamed), Copy Session ID, then Pin or Unpin, Archive (only when not running) or Unarchive, then Stop Session (only when running). On a row that is part of a multi-selection, the menu holds the batch actions instead, each with its count: Mark N as Read, Pin N Sessions, Unpin N Sessions, Archive N Sessions, Unarchive N Sessions, Stop N Sessions.
 - **Help**: tim3 Help (⌘?), in place of the system's "Help isn't available" item.
 - **Project header context menu**: New Session Here, then Archive All Sessions and Unarchive All Sessions (each only when it has sessions to act on), then Reveal in Finder, Copy Path.
 

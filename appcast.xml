@@ -2,5 +2,30 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>tim3</title>
+    <item>
+      <title>tim3 0.1.0</title>
+      <pubDate>Tue, 08 Dec 2026 20:15:41 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+
+The first public release.
+
+- Your Claude Code sessions in a sidebar, grouped by project folder, beside a real terminal (Ghostty's engine).
+- Click a session to see a recap. Resume runs `claude --resume` in the session's folder. Terminals keep running in the background.
+- New sessions in a default folder, or in any folder you pick.
+- A dot marks sessions where Claude finished a reply since you last looked.
+- Rename, pin, and archive sessions. Select many sessions with ⌘-click and ⇧-click, and act on all of them at once.
+- Go to Session (⌘P), and ⌘1 to ⌘9 for running terminals.
+- A Session Files pane with the files Claude changed and read, plus the folder's other uncommitted changes.
+- ⌘-click a file path in the terminal to open the file.
+- Light and dark appearance, curated terminal themes, or your own Ghostty config.
+- Terminals reopen when tim3 relaunches.
+- tim3 checks for updates every two hours and shows what's new before it updates.
+- tim3 adds nothing to your Claude sessions: no flags, hooks, MCP servers, or instructions. It only reads Claude Code's files.
+]]></description>
+      <enclosure url="https://github.com/timothy-johnston/tim3/releases/download/v0.1.0/tim3-0.1.0.zip" sparkle:edSignature="EduYWNXUFfvKBHFklXIBCJP9OYPDtN95enND17NGMGrFd+5+/aInCQQGQqirMGm6nfD8bzdrPrjpAYuTGzMjCw==" length="8107804" type="application/octet-stream"/>
+    </item>
   </channel>
 </rss>

@@ -5,7 +5,7 @@ public enum GitStatus {
         guard let rootOutput = run(["-C", folder, "rev-parse", "--show-toplevel"]) else { return nil }
         let root = String(decoding: rootOutput, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
         guard root.hasPrefix("/"),
-              let output = run(["-C", root, "status", "--porcelain=v1", "-z", "--untracked-files=normal", "--ignore-submodules=all"])
+              let output = run(["-C", root, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--ignore-submodules=all"])
         else { return nil }
         return parse(output).map { root + "/" + $0 }
     }

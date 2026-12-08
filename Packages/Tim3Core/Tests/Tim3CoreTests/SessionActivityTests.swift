@@ -114,7 +114,7 @@ import Testing
         try Data("two\n".utf8).write(to: URL(fileURLWithPath: repo + "/tracked.txt"))
         try Data("new\n".utf8).write(to: URL(fileURLWithPath: sub + "/new.txt"))
 
-        #expect(Set(GitStatus.changedFiles(in: sub) ?? []) == [repo + "/tracked.txt", repo + "/sub/"])
+        #expect(Set(GitStatus.changedFiles(in: sub) ?? []) == [repo + "/tracked.txt", repo + "/sub/new.txt"])
     }
 
     @Test func aFolderOutsideARepositoryHasNoStatus() throws {

@@ -119,7 +119,7 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - The pane reads the selected session's file only while it is shown: the whole file once on a background task, then only the new complete lines. A file that gets shorter is read again from the start. A 23 MB session file takes 0.16 s; an update with no new lines takes 0.1 ms.
 - A file counts when Claude Code's `Read`, `Edit`, or `Write` call has a result that is not an error. A failed or unfinished call does not count. In 200 recent real session files (names only counted), no other tool wrote a `file_path`.
 - Changed holds files with at least one edit; Read holds files that were only read. Both are newest first.
-- Other Changes is `git status` for the whole repository, minus the Changed files. It catches changes from shell commands and subagents. It runs when the pane shows a session and after each new tool result. git runs with `--no-optional-locks` and `core.fsmonitor=false`, so it never writes to the repository.
+- Other Changes is `git status` for the whole repository, minus the Changed files. It catches changes from shell commands and subagents. It runs when the pane shows a session and after each new tool result. git runs with `--no-optional-locks` and `core.fsmonitor=false`, so it never writes to the repository. It lists untracked files one by one (`--untracked-files=all`, as VS Code does), so a file Claude creates in a new folder matches its Changed row and the folder does not show under Other Changes.
 - Open uses the default app, except for apps, scripts, and executables, which tim3 reveals in Finder. The rule follows Ghostty.app's `UntrustedURL` file check. Open With is the user's explicit choice and is not checked.
 
 ## D18. ⌘-click links (v4, T19)
@@ -235,6 +235,7 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - No question at first launch: most users keep `~/.claude`. When the folder has no sessions, the empty sidebar names the folder in use and offers the same chooser.
 - The choice changes only where tim3 reads. tim3 never sets `CLAUDE_CONFIG_DIR` for `claude` (BRIEF.md guardrail), so the user's shell config decides where `claude` saves.
 - Not detected from the login shell: running the user's interactive shell in the background to read the variable is slow and can print or prompt.
+
 ## D33. Full screen hides the toolbar (after 0.1.0)
 
 - In full screen with the menu bar hidden, macOS 26 draws the toolbar as its own strip. The sidebar's panel then starts below the strip, and the strip shows a separate rounded cap above it, so the sidebar looks cut off from its toolbar. The Session Files pane shows a smaller seam. When the menu bar shows, the toolbar and panels join.

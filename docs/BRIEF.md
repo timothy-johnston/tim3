@@ -16,7 +16,7 @@ This is tim3's North Star. Any feature that breaks it is rejected.
 - To start Claude Code, tim3 opens the user's login shell in the session's folder and types `claude` (new session) or `claude --resume <session-id>` (existing session), exactly as a person would. When Claude Code exits, the user is in a normal shell and can do anything there.
 - tim3 reads Claude Code's session files to list sessions. It never writes to Claude Code's files.
 - Claude Code only. No other agents.
-- Checked on Claude Code 2.1.332: the environment block of its system prompt holds the working directory, git state, platform, shell, and OS version, and nothing about the terminal app. `TERM` and `TERM_PROGRAM` change only rendering (colors, keys, terminal quirks). So the model gets the same context in tim3 as in Ghostty.
+- Checked on Claude Code 2.1.339: the environment block of its system prompt holds the working directory, git state, platform, shell, and OS version, and nothing about the terminal app. `TERM` and `TERM_PROGRAM` change only rendering (colors, keys, terminal quirks). So the model gets the same context in tim3 as in Ghostty.
 - Not used (checked in Claude Code's MCP, VS Code, and JetBrains docs):
   - **MCP server**, even an "open in tim3 editor" tool: by default every connected server puts its tool names and its instructions into the context of every turn, and Claude can call the tool unasked.
   - **Skill**: its name and description sit in the context of every turn.

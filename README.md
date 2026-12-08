@@ -1,6 +1,6 @@
 # tim3
 
-**Your Claude Code sessions in a sidebar, beside a real terminal.** A native macOS app.
+**Your Claude Code sessions in a sidebar, beside a real terminal.** A native macOS app that adds nothing to your Claude Code sessions and changes nothing about them.
 
 [![Latest release](https://img.shields.io/github/v/release/timothy-johnston/tim3?include_prereleases&label=release)](https://github.com/timothy-johnston/tim3/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -10,15 +10,20 @@ tim3 gives Claude Code the layout of a chat app, a session list on the left and 
 
 ## Why tim3
 
-Chat apps that wrap Claude Code change what the agent sees: they run it through an SDK and add their own instructions and tools. tim3 has one rule that every feature must keep:
+Other apps that wrap Claude Code change what Claude sees, even if only a little. They run it through an SDK, or add their own system prompt, instructions, or tools.
 
-**tim3 adds nothing to your Claude sessions.**
+tim3 has one rule that every feature must keep:
+
+**tim3 adds nothing to your Claude Code sessions and changes nothing about them.**
+
+You get the native Claude Code CLI, one to one. Claude gets the same context, tools, and settings as when you type `claude` in your own terminal.
 
 - No flags, environment variables, hooks, MCP servers, skills, or instructions.
 - tim3 opens your login shell in the session's folder and types `claude` or `claude --resume <id>`, exactly as you would. When Claude Code exits, you are in a normal shell.
 - tim3 only reads Claude Code's files. It never writes to them.
+- Nothing in Claude's context mentions tim3. Claude Code's environment block holds the working directory, git state, platform, shell, and OS version, and nothing about the terminal app (checked on Claude Code 2.1.339).
 
-So Claude gets the same context in tim3 as in any terminal. [docs/BRIEF.md](docs/BRIEF.md) explains the rule and the integrations it rules out.
+[docs/BRIEF.md](docs/BRIEF.md) explains the rule and the integrations it rules out.
 
 ## Features
 
@@ -80,6 +85,7 @@ No dates. tim3 moves in small, quick releases, and every item keeps the rule abo
 **Next**
 
 - **Stop Session.** Clearer words for stopping a session and picking it up again, with Resume in the right-click menu.
+- **Claude Code folder anywhere.** Point tim3 at your Claude Code folder if it isn't `~/.claude`.
 
 **Planned**
 

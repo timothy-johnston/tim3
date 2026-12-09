@@ -11,6 +11,9 @@ final class TerminalSurfaceView: NSView {
     private weak var runtime: GhosttyRuntime?
 
     var onClose: ((Bool) -> Void)?
+    var onBusyChange: ((Bool) -> Void)?
+    private(set) var isBusy = false
+    private var busyTimeout: DispatchWorkItem?
 
     var key: UInt { UInt(bitPattern: Unmanaged.passUnretained(self).toOpaque()) }
 
@@ -108,6 +111,25 @@ final class TerminalSurfaceView: NSView {
 
     func surfaceDidClose(processAlive: Bool) {
         onClose?(processAlive)
+    }
+
+    func progressDidChange(busy: Bool) {
+        busyTimeout?.cancel()
+        busyTimeout = nil
+        if busy {
+            let timeout = DispatchWorkItem { [weak self] in
+                MainActor.assumeIsolated { self?.setBusy(false) }
+            }
+            busyTimeout = timeout
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15, execute: timeout)
+        }
+        setBusy(busy)
+    }
+
+    private func setBusy(_ busy: Bool) {
+        guard busy != isBusy else { return }
+        isBusy = busy
+        onBusyChange?(busy)
     }
 
     func setCursorShape(_ shape: ghostty_action_mouse_shape_e) {

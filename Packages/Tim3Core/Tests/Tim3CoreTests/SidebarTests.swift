@@ -185,6 +185,22 @@ import Testing
         #expect(content.row(.session("c"))?.hasNewReply == false)
         #expect(content.groups.map(\.hasNewReply) == [true, true, false])
     }
+
+    @Test func aWorkingTerminalMarksOnlyItsOwnRow() {
+        let bound = LiveTerminal(id: UUID(), folder: "/p", sessionID: "a", createdAt: now, isWorking: true)
+        let fresh = LiveTerminal(id: UUID(), folder: "/p", sessionID: nil, createdAt: now, isWorking: true)
+        let quiet = LiveTerminal(id: UUID(), folder: "/p", sessionID: "b", createdAt: now)
+        let content = SidebarContent(
+            sessions: [session("a", "/p", "A", ago: 10), session("b", "/p", "B", ago: 20), session("c", "/p", "C", ago: 30)],
+            terminals: [bound, fresh, quiet],
+            settings: Tim3Settings()
+        )
+
+        #expect(content.row(.session("a"))?.isWorking == true)
+        #expect(content.row(.terminal(fresh.id))?.isWorking == true)
+        #expect(content.row(.session("b"))?.isWorking == false)
+        #expect(content.row(.session("c"))?.isWorking == false)
+    }
 }
 
 @Suite struct SessionSearchTests {

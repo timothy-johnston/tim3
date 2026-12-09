@@ -202,6 +202,7 @@ final class GhosttyRuntime {
         case reloadConfig(soft: Bool, surface: UInt?)
         case configChange(background: TerminalColor?, isApp: Bool)
         case close(surface: UInt, processAlive: Bool)
+        case progress(surface: UInt, busy: Bool)
     }
 
     nonisolated private static func deliver(_ event: Event) {
@@ -242,6 +243,9 @@ final class GhosttyRuntime {
             event = .openURL(String(decoding: data, as: UTF8.self), surface: key)
         case GHOSTTY_ACTION_RELOAD_CONFIG:
             event = .reloadConfig(soft: action.action.reload_config.soft, surface: key)
+        case GHOSTTY_ACTION_PROGRESS_REPORT:
+            guard let key else { return false }
+            event = .progress(surface: key, busy: action.action.progress_report.state != GHOSTTY_PROGRESS_STATE_REMOVE)
         case GHOSTTY_ACTION_CONFIG_CHANGE:
             guard let config = action.action.config_change.config else { return false }
             event = .configChange(background: backgroundColor(of: config), isApp: target.tag == GHOSTTY_TARGET_APP)
@@ -281,6 +285,8 @@ final class GhosttyRuntime {
             onBackgroundChange?(color)
         case .close(let key, let processAlive):
             surfaces[key]?.surfaceDidClose(processAlive: processAlive)
+        case .progress(let key, let busy):
+            surfaces[key]?.progressDidChange(busy: busy)
         }
     }
 

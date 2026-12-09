@@ -379,6 +379,10 @@ final class AppModel {
             guard let self, let terminal else { return }
             self.remove(terminal)
         }
+        view.onBusyChange = { [weak self, weak terminal] busy in
+            guard let self, let terminal else { return }
+            self.workDidChange(terminal, working: busy)
+        }
         terminals.append(terminal)
         rebuild()
         return terminal
@@ -453,10 +457,21 @@ final class AppModel {
     }
 
     private func markNewReply(_ terminal: Terminal) {
-        guard !terminal.hasNewReply else { return }
-        if NSApp.isActive, selectedTerminal === terminal, terminal.view.window?.isVisible == true { return }
+        guard !terminal.hasNewReply, !isInView(terminal) else { return }
         terminal.hasNewReply = true
         rebuild()
+    }
+
+    private func workDidChange(_ terminal: Terminal, working: Bool) {
+        terminal.isWorking = working
+        if !working, !isInView(terminal) {
+            terminal.hasNewReply = true
+        }
+        rebuild()
+    }
+
+    private func isInView(_ terminal: Terminal) -> Bool {
+        NSApp.isActive && selectedTerminal === terminal && terminal.view.window?.isVisible == true
     }
 
     private func clearVisibleReply() {

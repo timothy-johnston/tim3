@@ -250,7 +250,7 @@ struct SessionRow: View {
         let actions = renaming ? [] : RowAction.actions(for: batch)
         let showsActions = !actions.isEmpty && (hovering || (model.selection == row.id && sidebarFocused))
         HStack(spacing: 0) {
-            StatusDot(isRunning: row.isRunning, hasNewReply: row.hasNewReply)
+            StatusDot(row: row)
                 .frame(width: Metrics.titleIndent)
             if renaming, let sessionID = row.sessionID {
                 RenameField(initial: row.title) { text in
@@ -580,14 +580,16 @@ struct RenameField: View {
 }
 
 struct StatusDot: View {
-    let isRunning: Bool
-    let hasNewReply: Bool
+    let row: SidebarRow
 
     var body: some View {
         ZStack {
-            if hasNewReply {
+            if row.isWorking {
+                ProgressView()
+                    .controlSize(.mini)
+            } else if row.hasNewReply {
                 ReplyDot()
-            } else if isRunning {
+            } else if row.isRunning {
                 Circle()
                     .fill(Palette.running)
                     .frame(width: 6, height: 6)
@@ -614,6 +616,7 @@ extension SidebarRow {
     }
 
     var statusText: String {
+        if isWorking { return "Working" }
         if hasNewReply { return "New reply" }
         if isRunning { return "Running" }
         return isArchived ? "Archived" : "Not running"

@@ -8,6 +8,7 @@ final class Terminal: Identifiable {
     let createdAt = Date()
     var sessionID: String?
     var hasNewReply = false
+    var isWorking = false
     @ObservationIgnored let view: TerminalSurfaceView
 
     init(folder: String, sessionID: String?, view: TerminalSurfaceView) {
@@ -17,6 +18,6 @@ final class Terminal: Identifiable {
     }
 
     var live: LiveTerminal {
-        LiveTerminal(id: id, folder: folder, sessionID: sessionID, createdAt: createdAt, hasNewReply: hasNewReply)
+        LiveTerminal(id: id, folder: folder, sessionID: sessionID, createdAt: createdAt, hasNewReply: hasNewReply, isWorking: isWorking)
     }
 }

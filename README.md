@@ -36,7 +36,7 @@ You get the native Claude Code CLI, one to one. Claude gets the same context, to
 - **Real terminals.** Ghostty's terminal engine, with Metal rendering. Your Ghostty config applies.
 - **Background sessions.** Terminals keep running while you look at another session. ⌘1 to ⌘9 jump between them.
 - **Recaps.** Click a session that isn't running to see Claude Code's recap, your last prompt, and Claude's last reply. Resume picks it up again.
-- **New reply dot.** Shows which sessions have a reply you haven't read.
+- **Working spinner and new reply dot.** A spinner shows while Claude works. A dot shows when Claude stopped in a session you aren't looking at: a reply you haven't read, or a permission prompt waiting for you.
 - **Organize.** Rename, pin, and archive sessions. Select many with ⌘-click and ⇧-click and act on all of them at once.
 - **Go to Session (⌘P).** Find any session by title or folder.
 - **Session Files pane.** The files Claude changed and read in a session, plus the folder's other uncommitted changes. ⌘-click a file path in the terminal to open it.

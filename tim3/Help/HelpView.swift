@@ -31,7 +31,8 @@ enum HelpContent {
             "Right-click a folder for **New Session Here**, or click the + button next to the folder's name.",
         ]),
         HelpTopic(title: "New Replies", items: [
-            "A colored dot and a bold title mark a session where Claude finished a reply since you last looked at it.",
+            "A small spinner replaces the green dot while Claude works.",
+            "A colored dot and a bold title mark a session where Claude stopped since you last looked at it: it finished a reply, or it waits for you, for example at a permission prompt.",
             "A collapsed folder shows the dot when one of its sessions has a new reply.",
             "The dot clears when you show the session, or with **Mark as Read**.",
         ]),

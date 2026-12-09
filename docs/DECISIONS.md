@@ -142,7 +142,7 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 
 - The D11 dot came up when it was not expected. Claude Code sends a terminal notification when it waits for input, for example after an idle time, so a session the user had already read got the dot again.
 - The dot now means Claude finished a reply since you last looked at that session. tim3 reads the session file: a finished reply is an `assistant` line with `"stop_reason":"end_turn"` that is not a subagent line (`isSidechain`). Checked in Claude Code 2.1.337 and 2.1.323 session files (fields only counted): every finished turn has such a line, and lines in the middle of a turn have `tool_use`. `stop_reason` is the Messages API's own field, so it is more stable than Claude Code's `turn_duration` system line.
-- The bell and terminal notifications no longer set the dot. A permission prompt is not a finished reply, so it shows no dot.
+- The bell and terminal notifications no longer set the dot. A permission prompt is not a finished reply, so it showed no dot until D34.
 - Only sessions with a terminal in tim3 get the dot. tim3 starts to read a session file at its current end when the terminal is bound to the session, then reads only the new complete lines on a background actor. A brand-new session file is read from its start.
 - The dot clears when the terminal is shown while tim3 is active, or with Mark as Read (context menu or the row's hover button).
 
@@ -243,3 +243,11 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - Not `.windowToolbarStyle(.unified)`: it joins the sidebar but not the Session Files pane, and it makes the toolbar about 14 pt taller in a normal window.
 - Every toolbar button has a menu item (File > New Session, View > Hide Sidebar, View > Appearance, View > Show Session Files), so nothing is out of reach while the toolbar hides.
 - The sidebar panel keeps the toolbar's height free above it, where the toolbar appears. That gap is the system layout.
+
+## D34. Working spinner and the stop signal (after 0.1.0; adds a trigger to D20)
+
+- With D20 alone, a green dot looked the same while Claude worked and while it waited for you, and a permission prompt or a question got no dot. The user had to show each session to see whose turn it was.
+- Claude Code reports its busy state to the terminal with the ConEmu progress sequence: `OSC 9;4;3` (indeterminate) while it works, sent again about every 5 seconds, and `OSC 9;4;0` (remove) when it stops. It stops for a finished reply, a permission prompt, and an interrupt. libghostty passes the sequence to the app as `GHOSTTY_ACTION_PROGRESS_REPORT`. Checked in Claude Code 2.1.340 with a scratch config folder and a local stand-in for the API, so no real session or request was involved. The refresh went on through a 24-second tool run. A resumed session sends no busy state at start.
+- tim3 reads the sequence as Ghostty.app does: any state but remove is busy, and busy ends 15 seconds after the last report (`SurfaceView_AppKit.swift`). Reading terminal output adds nothing to the session, as with the D11 bell and notifications.
+- While busy, the row shows a spinner. When busy ends and the terminal is not in view, the row gets the D20 dot. The session-file reply stays as a second trigger, so the dot still works when Claude Code's "Terminal progress bar" setting is off.
+- Not the title mark (Claude Code spins a glyph before the title while it works): reading it means matching Claude Code's glyphs. Not the "Claude needs your permission" notification: it comes about 6 seconds later and only for permission prompts.

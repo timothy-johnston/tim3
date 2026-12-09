@@ -11,13 +11,15 @@ public struct LiveTerminal: Hashable, Sendable {
     public let sessionID: String?
     public let createdAt: Date
     public let hasNewReply: Bool
+    public let isWorking: Bool
 
-    public init(id: UUID, folder: String, sessionID: String?, createdAt: Date, hasNewReply: Bool = false) {
+    public init(id: UUID, folder: String, sessionID: String?, createdAt: Date, hasNewReply: Bool = false, isWorking: Bool = false) {
         self.id = id
         self.folder = folder
         self.sessionID = sessionID
         self.createdAt = createdAt
         self.hasNewReply = hasNewReply
+        self.isWorking = isWorking
     }
 }
 
@@ -27,6 +29,7 @@ public struct SidebarRow: Identifiable, Hashable, Sendable {
     public let title: String
     public let lastActivity: Date
     public let isRunning: Bool
+    public let isWorking: Bool
     public let isRenamed: Bool
     public let hasNewReply: Bool
     public let isPinned: Bool
@@ -67,6 +70,7 @@ public struct SidebarContent: Sendable {
         var terminalRows: [UUID: RowID] = [:]
         var runningSessions = Set<String>()
         var replySessions = Set<String>()
+        var workingSessions = Set<String>()
         var pinned: [SidebarRow] = []
         var rows: [String: [SidebarRow]] = [:]
         var archived: [String: [SidebarRow]] = [:]
@@ -77,6 +81,7 @@ public struct SidebarContent: Sendable {
                 terminalRows[terminal.id] = .session(sessionID)
                 runningSessions.insert(sessionID)
                 if terminal.hasNewReply { replySessions.insert(sessionID) }
+                if terminal.isWorking { workingSessions.insert(sessionID) }
             } else {
                 terminalRows[terminal.id] = .terminal(terminal.id)
                 let row = SidebarRow(
@@ -85,6 +90,7 @@ public struct SidebarContent: Sendable {
                     title: Self.newSessionTitle,
                     lastActivity: terminal.createdAt,
                     isRunning: true,
+                    isWorking: terminal.isWorking,
                     isRenamed: false,
                     hasNewReply: terminal.hasNewReply,
                     isPinned: false,
@@ -105,6 +111,7 @@ public struct SidebarContent: Sendable {
                 title: name ?? session.title,
                 lastActivity: session.lastActivity,
                 isRunning: isRunning,
+                isWorking: workingSessions.contains(session.id),
                 isRenamed: name != nil,
                 hasNewReply: replySessions.contains(session.id),
                 isPinned: isPinned,

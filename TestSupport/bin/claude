@@ -35,6 +35,9 @@ reply() {
     print -r -- "{\"type\":\"assistant\",\"isSidechain\":false,\"timestamp\":\"$now\",\"sessionId\":\"$session\",\"message\":{\"role\":\"assistant\",\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}]}}" >> "$project/$session.jsonl"
     print -r -- "replied"
 }
+busy() {
+    printf '\e]9;4;%s;\a' "$1"
+}
 while IFS= read -r line; do
     [[ "$line" == "/exit" ]] && break
     mkdir -p "$project"
@@ -44,6 +47,8 @@ while IFS= read -r line; do
         notify-in\ *) ( sleep "${line#notify-in }"; printf '\e]777;notify;Claude Code;Waiting for input\a' ) & ;;
         bell-in\ *) ( sleep "${line#bell-in }"; printf '\a' ) & ;;
         reply-in\ *) ( sleep "${line#reply-in }"; reply ) & ;;
+        work\ *) busy 3; ( sleep "${line#work }"; busy 0 ) & ;;
+        work-stuck) busy 3 ;;
         edit\ *) print -r -- "edited" >> "$PWD/${line#edit }"; tool Edit "$PWD/${line#edit }" ;;
         read\ *) tool Read "$PWD/${line#read }" ;;
         show\ *) printf '\e[2J\e[H%s\n' "${line#show }" ;;

@@ -111,7 +111,7 @@ struct SwitcherRow: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            StatusDot(isRunning: row.isRunning, hasNewReply: row.hasNewReply)
+            StatusDot(row: row)
                 .frame(width: 20)
             Text(row.title)
                 .font(.system(size: 13, weight: row.hasNewReply ? .semibold : .regular))

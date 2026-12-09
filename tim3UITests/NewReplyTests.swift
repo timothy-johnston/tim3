@@ -46,6 +46,41 @@ final class NewReplyTests: Tim3TestCase {
         XCTAssertEqual(row(Self.loginBug).value as? String, "Running")
     }
 
+    func testWorkShowsInTheRowAndAStopWithoutAReplyMarksIt() {
+        launch()
+        resume(Self.loginBug)
+        app.typeText("work 6\n")
+        resume(Self.releaseNotes)
+
+        XCTAssertTrue(waitUntil { self.row(Self.loginBug).value as? String == "Working" })
+        XCTAssertEqual(row(Self.releaseNotes).value as? String, "Running")
+        checkpoint("34-working")
+
+        XCTAssertTrue(waitUntil { self.row(Self.loginBug).value as? String == "New reply" })
+    }
+
+    func testWorkThatStopsReportingEndsAfterFifteenSeconds() {
+        launch()
+        resume(Self.loginBug)
+        app.typeText("work-stuck\n")
+        resume(Self.releaseNotes)
+
+        XCTAssertTrue(waitUntil { self.row(Self.loginBug).value as? String == "Working" })
+        XCTAssertTrue(waitUntil(25) { self.row(Self.loginBug).value as? String == "New reply" })
+    }
+
+    func testTheVisibleTerminalShowsWorkButNeverGetsTheMark() {
+        launch()
+        resume(Self.loginBug)
+
+        app.typeText("work 2\n")
+        XCTAssertTrue(waitUntil { self.row(Self.loginBug).value as? String == "Working" })
+        XCTAssertTrue(waitUntil { self.row(Self.loginBug).value as? String == "Running" })
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+
+        XCTAssertEqual(row(Self.loginBug).value as? String, "Running")
+    }
+
     func testTheVisibleTerminalNeverGetsTheMark() {
         launch()
         resume(Self.loginBug)

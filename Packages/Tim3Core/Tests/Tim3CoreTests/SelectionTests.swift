@@ -99,6 +99,7 @@ import Testing
             title: "T",
             lastActivity: Date(),
             isRunning: running,
+            isWorking: false,
             isRenamed: false,
             hasNewReply: reply,
             isPinned: pinned,

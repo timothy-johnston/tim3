@@ -115,7 +115,7 @@ struct SwitcherRow: View {
                 .frame(width: 20)
             Text(row.title)
                 .font(.system(size: 13, weight: row.hasNewReply ? .semibold : .regular))
-                .foregroundStyle(row.isArchived ? Palette.textTertiary : Palette.textPrimary)
+                .foregroundStyle(row.titleColor)
                 .lineLimit(1)
                 .truncationMode(.tail)
             Spacer(minLength: 12)

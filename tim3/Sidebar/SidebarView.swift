@@ -261,7 +261,7 @@ struct SessionRow: View {
             } else {
                 Text(row.title)
                     .font(.system(size: 13, weight: row.hasNewReply ? .semibold : (selected ? .medium : .regular)))
-                    .foregroundStyle(row.isArchived ? Palette.textTertiary : Palette.textPrimary)
+                    .foregroundStyle(row.titleColor)
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
@@ -589,10 +589,6 @@ struct StatusDot: View {
                     .controlSize(.mini)
             } else if row.hasNewReply {
                 ReplyDot()
-            } else if row.isRunning {
-                Circle()
-                    .fill(Palette.running)
-                    .frame(width: 6, height: 6)
             }
         }
     }
@@ -601,7 +597,7 @@ struct StatusDot: View {
 struct ReplyDot: View {
     var body: some View {
         Circle()
-            .fill(Color.accentColor)
+            .fill(Palette.newReply)
             .frame(width: 7, height: 7)
     }
 }
@@ -613,6 +609,11 @@ extension SidebarRow {
 
     var archivedListID: String {
         "archived-\(id)"
+    }
+
+    var titleColor: Color {
+        if isArchived { return Palette.textTertiary }
+        return isRunning ? Palette.textPrimary : Palette.textSecondary
     }
 
     var statusText: String {

@@ -46,9 +46,9 @@ Defined once in `tim3/Design/Palette.swift` as dynamic colors. Hex values:
 | `textTertiary` | `#8B939E` | `#606977` |
 | `rowHover` | black 4% | white 5% |
 | `rowSelected` | `#E2E6EC` | `#2C3340` |
-| `running` (live terminal dot) | `#2F9E6E` | `#5CC59A` |
+| `newReply` (new reply dot) | `#2F9E6E` | `#5CC59A` |
 
-The system accent color stays for focus rings, the default button, text selection, and the new reply dot.
+The system accent color stays for focus rings, the default button, and text selection.
 
 ## Terminal themes
 
@@ -58,10 +58,10 @@ The system accent color stays for focus rings, the default button, text selectio
 
 ## Components
 
-- **Session row**: title (one line, truncated at the tail), relative time of the last message on the right (DECISIONS.md D24). A 6 pt `running` dot replaces nothing; it sits left of the title in the indent when the session has a live terminal. Hover shows `rowHover`; selection shows `rowSelected`, on every selected row (DECISIONS.md D27).
+- **Session row**: title (one line, truncated at the tail), relative time of the last message on the right (DECISIONS.md D24). The title is `textPrimary` while the session's terminal runs and `textSecondary` when it doesn't; an archived title is `textTertiary` (DECISIONS.md D35). The indent left of the title holds the working spinner or the new reply dot. Hover shows `rowHover`; selection shows `rowSelected`, on every selected row (DECISIONS.md D27).
 - **Row actions** (DECISIONS.md D21): on hover, and on the selected row while the sidebar has focus, the relative time gives way to 20 pt plain icon buttons in `textSecondary`, each with a tooltip: `checkmark.circle` Mark as Read, `pin` Pin or `pin.slash` Unpin, `archivebox` Archive or `tray.and.arrow.up` Unarchive, `stop.circle` Stop Session. Only the actions that apply show. On a row that is part of a multi-selection, the buttons act on every selected row, and the tooltip says how many ("Archive 14 Sessions").
-- **Working spinner**: a mini system `ProgressView` replaces the dot while Claude works (DECISIONS.md D34). It wins over the new reply dot.
-- **New reply dot**: a 7 pt dot in the system accent color replaces the `running` dot when Claude stopped since you last looked (DECISIONS.md D20, D34), and the title turns semibold. When the folder is collapsed, the dot shows after the folder name.
+- **Working spinner**: a mini system `ProgressView` in the title indent while Claude works (DECISIONS.md D34). It wins over the new reply dot.
+- **New reply dot**: a 7 pt `newReply` dot in the title indent when Claude stopped since you last looked (DECISIONS.md D20, D34), and the title turns semibold. When the folder is collapsed, the dot shows after the folder name.
 - **Drag to pin**: a dragged session row drops on the Pinned section to pin, or on a folder header or unpinned row to unpin. The drop target shows `rowSelected`. Dragging a selected row moves every selected session; its preview is a `rowSelected` capsule with "N Sessions" in 13 pt medium.
 - **Project header**: chevron, folder name, and on hover a `plus` button (new session in this folder) on the right. Full path in the tooltip.
 - **Pinned section**: always first (DECISIONS.md D25). Its header looks like a project header with the name "Pinned" and no `plus` button. Pinned rows are session rows; their tooltip shows the folder (DECISIONS.md D15). With nothing pinned, one row-height line, "Drag sessions here to pin them", in 12 pt `textTertiary` at the title indent, is the drop target.

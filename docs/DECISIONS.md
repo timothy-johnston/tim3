@@ -251,3 +251,11 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - tim3 reads the sequence as Ghostty.app does: any state but remove is busy, and busy ends 15 seconds after the last report (`SurfaceView_AppKit.swift`). Reading terminal output adds nothing to the session, as with the D11 bell and notifications.
 - While busy, the row shows a spinner. When busy ends and the terminal is not in view, the row gets the D20 dot. The session-file reply stays as a second trigger, so the dot still works when Claude Code's "Terminal progress bar" setting is off.
 - Not the title mark (Claude Code spins a glyph before the title while it works): reading it means matching Claude Code's glyphs. Not the "Claude needs your permission" notification: it comes about 6 seconds later and only for permission prompts.
+
+## D35. Title brightness shows running; the green dot shows only a new reply (after 0.1.0; changes D20)
+
+- Before, a green dot marked a running terminal and an accent dot marked a new reply. Two dots in two colors read as two kinds of notification, and the green one looked like "something new here".
+- Now the title says whether a session runs: `textPrimary` when its terminal runs, `textSecondary` when it doesn't, `textTertiary` when archived. The only dot is the new reply dot, in the green the running dot used. The working spinner (D34) stays.
+- Dim, not bold: bold already means unread, as in Mail and Slack, and tim3 uses it with the new reply dot. A dimmed entry for something that isn't running follows browsers that fade sleeping tabs, such as Microsoft Edge.
+- `textSecondary` keeps a stopped title readable: 5.5:1 (light) and 5.8:1 (dark) on `sidebar`, 4.9:1 and 4.3:1 on `rowSelected`. Archived titles stay dimmer, in their own collapsed section (D28).
+

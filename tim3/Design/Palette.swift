@@ -9,7 +9,7 @@ enum Palette {
     static let textSecondary = dynamic(light: 0x5A6370, dark: 0x8E97A5)
     static let textTertiary = dynamic(light: 0x8B939E, dark: 0x606977)
     static let rowSelected = dynamic(light: 0xE2E6EC, dark: 0x2C3340)
-    static let running = dynamic(light: 0x2F9E6E, dark: 0x5CC59A)
+    static let newReply = dynamic(light: 0x2F9E6E, dark: 0x5CC59A)
     static let rowHover = Color(nsColor: NSColor(name: nil) { appearance in
         isDark(appearance) ? NSColor.white.withAlphaComponent(0.05) : NSColor.black.withAlphaComponent(0.04)
     })

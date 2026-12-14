@@ -13,7 +13,8 @@ Each release of tim3, newest first. Versions follow semantic versioning. While t
 - In full screen, the toolbar hides until you move the pointer to the top of the screen. The sidebar no longer looks cut off below the toolbar, and the terminal gets the whole height.
 - Fixed: a file Claude created in a new folder showed that folder under Other Changes in the Session Files pane.
 - A spinner shows in a session's row while Claude works.
-- The new reply dot also shows when Claude stops to wait for you, for example at a permission prompt or a question, not only when it finishes a reply.
+- Running sessions no longer have a green dot. A session that isn't running has a dimmed title.
+- The new reply dot is green. It also shows when Claude stops to wait for you, for example at a permission prompt or a question, not only when it finishes a reply.
 
 ## 0.1.0
 

@@ -13,8 +13,9 @@ tim3 keeps T3 Code's layout, a session list on the left and a large canvas on th
 This is tim3's North Star. Any feature that breaks it is rejected.
 
 - tim3 has zero integration with the Claude Code session. It adds no flags, environment variables, instructions, hooks, or MCP servers to `claude`.
+- The test for every feature: nothing tim3 does reaches Claude's context. Claude gets exactly what it gets when the user types `claude` in a plain terminal.
 - To start Claude Code, tim3 opens the user's login shell in the session's folder and types `claude` (new session) or `claude --resume <session-id>` (existing session), exactly as a person would. When Claude Code exits, the user is in a normal shell and can do anything there.
-- tim3 reads Claude Code's session files to list sessions. It never writes to Claude Code's files.
+- tim3 reads Claude Code's session files to list sessions. Its one write: when the user renames a session, tim3 adds one `custom-title` line at the end of the session file. That is the line Claude Code's `/rename` writes and its `/resume` list shows. tim3 never changes or removes a line (DECISIONS.md D36).
 - Claude Code only. No other agents.
 - Checked on Claude Code 2.1.339: the environment block of its system prompt holds the working directory, git state, platform, shell, and OS version, and nothing about the terminal app. `TERM` and `TERM_PROGRAM` change only rendering (colors, keys, terminal quirks). So the model gets the same context in tim3 as in Ghostty.
 - Not used (checked in Claude Code's MCP, VS Code, and JetBrains docs):
@@ -22,7 +23,7 @@ This is tim3's North Star. Any feature that breaks it is rejected.
   - **Skill**: its name and description sit in the context of every turn.
   - **Hooks**: their output can go into the session.
   - **IDE link (`/ide`)**: it adds the open file and the selection to each prompt and gives Claude IDE tools. It also needs a lock file in Claude Code's folder (`$CLAUDE_CONFIG_DIR/ide/`).
-- tim3 reaches a session's files only from its own side: it reads the session file, watches the folder, runs `git` read-only, and handles links that the user clicks in the terminal. Claude never knows.
+- tim3 reaches a session's files only from its own side: it reads the session file, adds a rename line, watches the folder, runs `git` read-only, and handles links that the user clicks in the terminal. Claude never knows.
 
 ## Platform and stack
 
@@ -37,7 +38,7 @@ This is tim3's North Star. Any feature that breaks it is rejected.
 
 - No database. tim3 reads Claude Code's session files fresh at launch and watches them for changes.
 - tim3 reads `~/.claude`, or `CLAUDE_CONFIG_DIR` when tim3 is started with it, or a folder the user chooses (DECISIONS.md D32). The choice changes only where tim3 reads: tim3 never sets `CLAUDE_CONFIG_DIR` for `claude`.
-- tim3's own data, such as settings and session renames, goes in one small file in `~/Library/Application Support/tim3`.
+- tim3's own data, such as settings, pins, and the archive list, goes in one small file in `~/Library/Application Support/tim3`.
 
 ## Core behavior
 

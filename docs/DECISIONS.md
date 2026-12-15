@@ -259,3 +259,16 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 - Dim, not bold: bold already means unread, as in Mail and Slack, and tim3 uses it with the new reply dot. A dimmed entry for something that isn't running follows browsers that fade sleeping tabs, such as Microsoft Edge.
 - `textSecondary` keeps a stopped title readable: 5.5:1 (light) and 5.8:1 (dark) on `sidebar`, 4.9:1 and 4.3:1 on `rowSelected`. Archived titles stay dimmer, in their own collapsed section (D28).
 
+## D36. A rename also renames the session in Claude Code (after 0.1.0; changes BRIEF.md's no-write rule)
+
+- Before, a tim3 name lived only in `tim3.json`, so Claude Code's `/resume` list still showed the old title.
+- The guardrail protects Claude's context, not the bytes of its files. Now a rename appends `{"customTitle":…,"sessionId":…,"type":"custom-title"}` to the session file, the line Claude Code's `/rename` writes. The title order in D3 already reads it.
+- Checked on Claude Code 2.1.347 with a scratch config folder and a local stand-in for the API, so no real session or request was involved:
+  - No request to the model held the name: not on the next turn, not after a resume, and not in a 1 MB session.
+  - A name added while Claude runs stays. As the file grows, Claude writes its title again at the end, and it writes the new name, not the old one.
+  - `claude --resume` lists the session by the new name.
+  - Claude Code's own `/rename` also adds a hidden user message, "The user named this session …", which does reach the model. tim3 adds only the title line.
+- The write opens the file with `O_APPEND` and never creates it, and puts the whole line in one `write` call, so the line lands at the end even if Claude appended a moment before. If the file doesn't end with a newline, the line starts with one. It runs off the main thread.
+- The new name shows at once; the index then reads it from the file. If the write fails, the old name stays and an alert says why.
+- Names saved in `tim3.json` before this stay and still win. Renaming such a session writes the new name to Claude Code and drops the old one from `tim3.json`. Reset Name and an empty name remove only such an old name.
+

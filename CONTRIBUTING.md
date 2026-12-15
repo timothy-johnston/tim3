@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, ideas, and pull requests are all welcome.
 
 ## The one rule
 
-tim3 adds nothing to a Claude Code session: no flags, environment variables, hooks, MCP servers, skills, or instructions. It types `claude` into a normal shell and only reads Claude Code's files. A change that breaks this rule can't be merged, however useful it is. [docs/BRIEF.md](docs/BRIEF.md) explains the rule and the integrations it rules out.
+tim3 adds nothing to a Claude Code session: no flags, environment variables, hooks, MCP servers, skills, or instructions. It types `claude` into a normal shell. Its only write to Claude Code's files is the name line a rename adds, and Claude never sees it. A change that breaks this rule can't be merged, however useful it is. [docs/BRIEF.md](docs/BRIEF.md) explains the rule and the integrations it rules out.
 
 ## Report a bug
 
@@ -55,7 +55,7 @@ This runs the `Tim3Core` unit tests (Swift Testing) and the UI tests (XCUITest).
 
 ## Make a change
 
-- Read [docs/CODE_STANDARDS.md](docs/CODE_STANDARDS.md) and [docs/DESIGN.md](docs/DESIGN.md). In short: simple, boring code; no code comments; no main-thread file I/O; read-only on Claude Code's files.
+- Read [docs/CODE_STANDARDS.md](docs/CODE_STANDARDS.md) and [docs/DESIGN.md](docs/DESIGN.md). In short: simple, boring code; no code comments; no main-thread file I/O; no writes to Claude Code's files except the rename line.
 - Record a design decision in [docs/DECISIONS.md](docs/DECISIONS.md), with its reason.
 - A change you can see in the app also updates Help (`tim3/Help/HelpView.swift`) and adds a line under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md).
 - Add or update tests for the change.

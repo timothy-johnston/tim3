@@ -32,6 +32,7 @@ final class AppModel {
     @ObservationIgnored var openMainWindow: OpenWindowAction?
 
     @ObservationIgnored private var sessions: [String: SessionSummary] = [:]
+    @ObservationIgnored private var pendingNames: [String: String] = [:]
     @ObservationIgnored private var sessionList: [SessionSummary] = []
     @ObservationIgnored private let store: SettingsStore
     @ObservationIgnored private let saveQueue = DispatchQueue(label: "dev.tim3.settings")
@@ -597,12 +598,36 @@ final class AppModel {
 
     func commitRename(_ sessionID: String, to text: String) {
         renamingSessionID = nil
-        let name = String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(TitleText.maximumLength))
-        let newValue = name.isEmpty || name == sessions[sessionID]?.title ? nil : name
-        guard settings.sessionNames[sessionID] != newValue else { return }
-        settings.sessionNames[sessionID] = newValue
-        save()
+        guard let name = TitleText.clean(text) else {
+            resetName(sessionID)
+            return
+        }
+        guard let session = sessions[sessionID],
+              name != pendingNames[sessionID] ?? settings.sessionNames[sessionID] ?? session.title else { return }
+        pendingNames[sessionID] = name
         rebuild()
+        let path = session.filePath
+        Task {
+            do {
+                try await Task.detached {
+                    try SessionTitleWriter.append(title: name, sessionID: sessionID, toFileAt: path)
+                }.value
+                if settings.sessionNames.removeValue(forKey: sessionID) != nil {
+                    save()
+                }
+            } catch {
+                pendingNames[sessionID] = nil
+                showRenameFailure(error)
+            }
+            rebuild()
+        }
+    }
+
+    private func showRenameFailure(_ error: Error) {
+        let alert = NSAlert()
+        alert.messageText = "tim3 could not rename the session."
+        alert.informativeText = error.localizedDescription
+        alert.runModal()
     }
 
     func resetName(_ sessionID: String) {
@@ -786,6 +811,7 @@ final class AppModel {
     private func apply(_ list: [SessionSummary]) {
         sessionList = list
         sessions = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        pendingNames = pendingNames.filter { sessions[$0.key]?.title != $0.value }
         hasLoadedSessions = true
         rebuild()
         if !restoredTerminals { restoreTerminals() }
@@ -824,7 +850,9 @@ final class AppModel {
     }
 
     private func rebuild() {
-        content = SidebarContent(sessions: sessionList, terminals: terminals.map(\.live), settings: settings)
+        var shown = settings
+        shown.sessionNames.merge(pendingNames) { $1 }
+        content = SidebarContent(sessions: sessionList, terminals: terminals.map(\.live), settings: shown)
         rowSelection.update { id in
             switch id {
             case .terminal(let terminalID): content.rowID(forTerminal: terminalID)

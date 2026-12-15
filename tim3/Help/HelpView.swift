@@ -38,7 +38,8 @@ enum HelpContent {
         ]),
         HelpTopic(title: "Organize", items: [
             "Point to a session, or select it while the sidebar has focus, to show its buttons: Mark as Read, Pin or Unpin, Archive or Unarchive, and Stop Session.",
-            "**Rename…** is in a session's right-click menu. Return saves, Escape cancels, and an empty name brings back Claude Code's title. **Reset Name** removes your name.",
+            "**Rename…** is in a session's right-click menu. Return saves, and Escape cancels. The new name also shows in Claude Code's `/resume` list.",
+            "Before version 0.2.0, names were kept only in tim3. **Reset Name** removes such a name.",
             "**Pin** moves a session to the Pinned section at the top. You can also drag a session onto Pinned. Drag it onto a folder to unpin it.",
             "**Archive** moves a session into its folder's dimmed **Archived** row, at the end of the folder. Click **Archived** to show or hide those sessions. Running sessions can't be archived.",
             "A folder's right-click menu has **Archive All Sessions** and **Unarchive All Sessions**.",
@@ -71,8 +72,8 @@ enum HelpContent {
             "On the next launch, tim3 reopens those terminals with `claude --resume`, in the same order.",
         ]),
         HelpTopic(title: "Your Data", items: [
-            "tim3 only reads Claude Code's files. It never writes to them, and it adds nothing to your Claude sessions.",
-            "Your names, pins, archive, and settings are in `~/Library/Application Support/tim3/tim3.json`.",
+            "tim3 adds nothing to your Claude sessions. It reads Claude Code's files and writes to them only when you rename a session: it adds one line with the name, which Claude never sees.",
+            "Your pins, archive, and settings are in `~/Library/Application Support/tim3/tim3.json`.",
             "tim3 runs git read-only, so it never changes your repositories.",
             "tim3 reads sessions from `~/.claude`. If Claude Code keeps them in another folder, choose it with **File > Choose Claude Code Folder…**. **Use Default Claude Code Folder** goes back. This changes only where tim3 reads, not where `claude` saves.",
         ]),

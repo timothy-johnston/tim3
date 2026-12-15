@@ -29,7 +29,7 @@
 1. **No code comments.** Names carry the intent.
 2. **Simple and boring.** The size of a solution matches the size of the problem. No clever one-liners, no speculative abstraction, no protocols with one conformer.
 3. **No main-thread file I/O** except tim3's own tiny files: the settings read at launch and the generated Ghostty config files that must exist before libghostty loads them. Settings saves run on a serial background queue. Session scanning runs on a background task.
-4. **Read-only on Claude Code's files.** No code path opens a file under `CLAUDE_CONFIG_DIR` for writing.
+4. **One write to Claude Code's files.** `SessionTitleWriter` appends one `custom-title` line to a session file when the user renames the session (BRIEF.md, DECISIONS.md D36). No other code path opens a file under `CLAUDE_CONFIG_DIR` for writing, and no code changes or removes a line.
 5. **Zero integration.** No code path adds flags, environment variables, hooks, or instructions to `claude`. The typed command is `claude` or `claude --resume <uuid>` and nothing else.
 6. **C interop stays in `tim3/Terminal`.** Only that folder imports `GhosttyKit`. libghostty callbacks are `nonisolated`; they convert C data to Swift values before they hop to the main actor. C callback closures are written inside a `nonisolated` function: a closure written in main-actor code inherits main-actor isolation, and Swift traps when libghostty calls it from its renderer or IO thread.
 7. **Errors degrade, never crash.** No force unwraps on data from disk. A bad session file is skipped and logged with `os.Logger` (subsystem `io.github.timothy-johnston.tim3`).

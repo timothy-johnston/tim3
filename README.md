@@ -19,13 +19,13 @@ Other apps that wrap Claude Code change what Claude sees, even if only a little.
 
 tim3 has one rule that every feature must keep:
 
-**tim3 adds nothing to your Claude Code sessions and changes nothing about them.**
+**tim3 adds nothing to your Claude Code sessions and changes nothing about what Claude sees.**
 
 You get the native Claude Code CLI, one to one. Claude gets the same context, tools, and settings as when you type `claude` in your own terminal.
 
 - No flags, environment variables, hooks, MCP servers, skills, or instructions.
 - tim3 opens your login shell in the session's folder and types `claude` or `claude --resume <id>`, exactly as you would. When Claude Code exits, you are in a normal shell.
-- tim3 only reads Claude Code's files. It never writes to them.
+- tim3 reads Claude Code's files. It writes to them only when you rename a session: it adds one line with the name, which Claude Code's `/resume` list shows and Claude never sees (checked on Claude Code 2.1.347).
 - Nothing in Claude's context mentions tim3. Claude Code's environment block holds the working directory, git state, platform, shell, and OS version, and nothing about the terminal app (checked on Claude Code 2.1.339).
 
 [docs/BRIEF.md](docs/BRIEF.md) explains the rule and the integrations it rules out.
@@ -93,8 +93,8 @@ Quit tim3, then delete `/Applications/tim3.app`. To remove its settings too, del
 
 ## What tim3 touches
 
-- **Reads** Claude Code's session files in `~/.claude`, or in the folder you choose with **File > Choose Claude Code Folder…**. Never writes to them.
-- **Writes** only its own settings (names, pins, archive, open terminals) to `~/Library/Application Support/tim3/tim3.json`.
+- **Reads** Claude Code's session files in `~/.claude`, or in the folder you choose with **File > Choose Claude Code Folder…**. Writes to them only when you rename a session: one `custom-title` line at the end of the file.
+- **Writes** its own settings (pins, archive, open terminals) to `~/Library/Application Support/tim3/tim3.json`.
 - **Runs git read-only** in a session's folder for the Session Files pane (`git --no-optional-locks status`), so it never changes your repositories.
 - **Connects** only to GitHub, every two hours, to check for updates. The check sends nothing about your sessions. There is no analytics or tracking.
 

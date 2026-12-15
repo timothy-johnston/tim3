@@ -249,7 +249,7 @@ enum ClaudeTimestamp {
 public enum TitleText {
     public static let maximumLength = 200
 
-    static func clean(_ text: String) -> String? {
+    public static func clean(_ text: String) -> String? {
         let collapsed = text.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
         guard !collapsed.isEmpty else { return nil }
         return String(collapsed.prefix(maximumLength))

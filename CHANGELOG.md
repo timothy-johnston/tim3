@@ -11,6 +11,7 @@ Each release of tim3, newest first. Versions follow semantic versioning. While t
 - Help explains how to quit Claude Code but keep the shell: type `/exit`.
 - If your Claude Code folder isn't `~/.claude`, choose it with **File > Choose Claude Code Folder…**, or from the empty sidebar.
 - In full screen, the toolbar hides until you move the pointer to the top of the screen. The sidebar no longer looks cut off below the toolbar, and the terminal gets the whole height.
+- **Rename** now renames the session in Claude Code too, so the new name shows in Claude Code's `/resume` list. tim3 adds one name line to the session file, the line Claude Code's `/rename` writes. Claude never sees it.
 - Fixed: a file Claude created in a new folder showed that folder under Other Changes in the Session Files pane.
 - A spinner shows in a session's row while Claude works.
 - Running sessions no longer have a green dot. A session that isn't running has a dimmed title.

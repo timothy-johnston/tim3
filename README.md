@@ -69,18 +69,19 @@ You get the native Claude Code CLI, one to one. Claude gets the same context, to
 
 1. Download `tim3-X.Y.Z.zip` from the [latest release](https://github.com/timothy-johnston/tim3/releases/latest).
 2. Open the zip if your browser did not, and drag **tim3** into your **Applications** folder.
-3. Open tim3. macOS stops it the first time and says it can't check the app. Click **Done**.
-4. Open **System Settings > Privacy & Security**. Scroll to **Security**, and click **Open Anyway** next to the message about tim3. Confirm with your password or Touch ID. The button stays for about an hour after you try to open the app.
+3. In Terminal, remove the download mark, so macOS doesn't stop tim3 when it opens:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/tim3.app
+   ```
+
+4. Open tim3.
 
 You do this once. After that, tim3 opens normally, and updates install from inside the app.
 
 **Why the extra step?** tim3 is not signed with an Apple Developer ID, so macOS can't check who made it. The source is all here, and you can [build it yourself](#build-from-source) instead.
 
-If you prefer Terminal to step 4, this removes the download mark that makes macOS ask:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/tim3.app
-```
+**Without Terminal:** skip step 3 and open tim3. macOS stops it and says it can't check the app. Click **Done**. Then open **System Settings > Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the message about tim3. Confirm with your password or Touch ID. The button stays for about an hour after you try to open the app.
 
 ### Updates
 

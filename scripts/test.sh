@@ -8,7 +8,7 @@ xcodebuild test \
     -project tim3.xcodeproj \
     -scheme tim3 \
     -destination 'platform=macOS,arch=arm64' \
-    -derivedDataPath build/TestDerivedData \
+    -derivedDataPath build/TestDerivedData.noindex \
     -resultBundlePath "build/TestResults-$(date +%Y%m%d-%H%M%S).xcresult" \
     -test-timeouts-enabled YES \
     -default-test-execution-time-allowance 120 \

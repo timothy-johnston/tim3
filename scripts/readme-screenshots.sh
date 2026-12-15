@@ -5,7 +5,7 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 demo="$repo/build/demo"
 out="$repo/build/readme"
 helper="$repo/build/window-id"
-derived="$repo/build/TestDerivedData"
+derived="$repo/build/TestDerivedData.noindex"
 binary="$derived/Build/Products/Debug/tim3.app/Contents/MacOS/tim3"
 requests="$HOME/Library/Containers/io.github.timothy-johnston.tim3.uitests.xctrunner/Data/tmp/tim3-readme"
 

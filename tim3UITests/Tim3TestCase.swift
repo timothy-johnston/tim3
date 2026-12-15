@@ -59,6 +59,7 @@ class Tim3TestCase: XCTestCase {
             "TIM3_TEST_SHELL": Self.repository.appendingPathComponent("TestSupport/bin/test-shell").path,
             "TIM3_TEST_LOG_DIR": path("logs"),
             "XDG_CONFIG_HOME": path("xdg"),
+            "TIM3_TEST_MAIN_SCREEN": "1",
         ]
         return app
     }

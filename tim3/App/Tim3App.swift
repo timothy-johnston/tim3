@@ -6,6 +6,7 @@ import Tim3Core
 struct Tim3App: App {
     static let mainWindowID = "main"
     static let helpWindowID = "help"
+    static let mainWindowSize = CGSize(width: 1200, height: 760)
 
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
@@ -14,7 +15,7 @@ struct Tim3App: App {
             ContentView(model: delegate.model)
         }
         .windowToolbarStyle(.unifiedCompact)
-        .defaultSize(width: 1200, height: 760)
+        .defaultSize(Self.mainWindowSize)
         .commands {
             AppCommands(model: delegate.model, updater: delegate.updater)
         }
@@ -29,9 +30,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
     let updater = Updater()
     private var windowObserver: NSObjectProtocol?
+    private var testScreenObservers: [NSObjectProtocol] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         model.start()
+        keepTestWindowsOnMainScreen()
         windowObserver = NotificationCenter.default.addObserver(
             forName: NSWindow.willCloseNotification,
             object: nil,
@@ -50,6 +53,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private static func isWindow(_ window: NSWindow, id: String) -> Bool {
         window.identifier?.rawValue.hasPrefix(id) == true
+    }
+
+    private func keepTestWindowsOnMainScreen() {
+        guard ProcessInfo.processInfo.environment["TIM3_TEST_MAIN_SCREEN"] == "1" else { return }
+        for name in [NSWindow.didBecomeKeyNotification, NSWindow.didMoveNotification] {
+            let observer = NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { notification in
+                let window = notification.object as? NSWindow
+                MainActor.assumeIsolated {
+                    guard let window else { return }
+                    Self.moveToMainScreen(window)
+                }
+            }
+            testScreenObservers.append(observer)
+        }
+    }
+
+    private static func moveToMainScreen(_ window: NSWindow) {
+        let isMain = isWindow(window, id: Tim3App.mainWindowID)
+        guard isMain || isWindow(window, id: Tim3App.helpWindowID),
+              !window.styleMask.contains(.fullScreen),
+              let screen = NSScreen.screens.first,
+              !screen.frame.contains(window.frame) else { return }
+        let visible = screen.visibleFrame
+        let wanted = isMain ? Tim3App.mainWindowSize : window.frame.size
+        let size = NSSize(width: min(wanted.width, visible.width), height: min(wanted.height, visible.height))
+        let origin = NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2)
+        window.setFrame(NSRect(origin: origin, size: size), display: true)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

@@ -23,6 +23,7 @@ final class ReadmeScreenshotTests: Tim3TestCase {
             "TIM3_TEST_SHELL": Self.repository.appendingPathComponent("TestSupport/bin/test-shell").path,
             "TIM3_TEST_LOG_DIR": demo.appendingPathComponent("logs").path,
             "XDG_CONFIG_HOME": demo.appendingPathComponent("xdg").path,
+            "TIM3_TEST_MAIN_SCREEN": "1",
         ]
         return app
     }

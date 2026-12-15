@@ -53,6 +53,7 @@ Decisions made while building tim3, with the reason for each. BRIEF.md holds the
 ## D8. Tests never reach the real shell or `claude`
 
 - UI tests set `TIM3_TEST_SHELL`. Only then does tim3 add `command = <test shell>` to its Ghostty config. The test shell runs `zsh -f` with `PATH` set to the stand-in `claude` folder and `/usr/bin:/bin`, so the user's rc files and real `claude` are never on the path.
+- UI tests also set `TIM3_TEST_MAIN_SCREEN`. Then tim3 moves its main and Help windows onto the main display whenever they land elsewhere. XCTest can't click on a rotated display, and a test-launched tim3 sees only the main display in `NSScreen.screens`, so it can't pick another one.
 - Production code never sets these variables.
 
 ## D9. libghostty is built without Sentry

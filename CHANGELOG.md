@@ -2,7 +2,7 @@
 
 Each release of tim3, newest first. Versions follow semantic versioning. While tim3 is in beta (0.x), a minor version adds features and a patch version only fixes bugs.
 
-## Unreleased
+## 0.2.0
 
 - Close Terminal is now **Stop Session**, everywhere: the right-click menu, the hover button, File > Stop Session (⌘W), and "Stop 3 Sessions" for a selection.
 - A session that isn't running has **Resume** in its right-click menu.

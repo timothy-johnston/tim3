@@ -9,8 +9,8 @@
 tim3 gives Claude Code the layout of a chat app, a session list on the left and a big canvas on the right, but the canvas is a real terminal running the real `claude`. Nothing sits between you and Claude Code.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/57f319ea-430a-4c4e-8c1d-ed5fe946e237">
-  <img alt="tim3 with the sessions sidebar and a session's recap" src="https://github.com/user-attachments/assets/c7f809b4-263f-4158-95a9-7448565ebe70">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/04e76426-4405-4f2c-82be-808577a95cb9">
+  <img alt="tim3 with the sessions sidebar and a session's recap" src="https://github.com/user-attachments/assets/8352d133-d9e6-4319-a0a7-acff255da8e4">
 </picture>
 
 ## Why tim3
@@ -47,15 +47,15 @@ You get the native Claude Code CLI, one to one. Claude gets the same context, to
 **Session Files pane**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/db4a39ba-87db-4ecc-8b53-e643937c4127">
-  <img alt="The Session Files pane beside a session" src="https://github.com/user-attachments/assets/b680cf1e-afc4-4790-baee-0f9ebbb50f3a">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d0daceb0-49a5-45f3-8b38-490876229b45">
+  <img alt="The Session Files pane beside a session" src="https://github.com/user-attachments/assets/25fed48c-e544-48a8-96a0-bfc5d66811d3">
 </picture>
 
 **Go to Session (⌘P)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e00100aa-aae1-498f-aec8-fdceed033c7e">
-  <img alt="Go to Session finds sessions in every folder" src="https://github.com/user-attachments/assets/08cec3a8-ed0d-4318-9486-6eac3f9e7827">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a85b7180-3655-47c5-90c3-fd110812e039">
+  <img alt="Go to Session finds sessions in every folder" src="https://github.com/user-attachments/assets/b315eb85-7dd3-4f07-a565-c7453c7dafd9">
 </picture>
 
 ## Install
